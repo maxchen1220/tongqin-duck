@@ -211,6 +211,13 @@ body{padding-bottom:84px}
   .info-table th{padding-bottom:0;border-bottom:0}
   .info-table td{padding-top:4px}
 }
+/* Mobile/tablet: the hero is tall and narrow, so "slice" scales the artwork by height and pushes the
+   rising sun (at x=1040 of 1440) off the right edge. Draw the artwork at a fixed scale relative to
+   viewport width, bottom-aligned, with the sun centred, and leave room below the tags for it. */
+@media(max-width:859px){
+  .hero-inner{padding-bottom:max(250px,66vw)}
+  .hero-bg{inset:auto auto 0 50%;width:240vw;height:150vw;max-width:none;transform:translateX(-72.222%)}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 
