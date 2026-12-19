@@ -218,6 +218,141 @@ body{padding-bottom:84px}
   .hero-inner{padding-bottom:max(250px,66vw)}
   .hero-bg{inset:auto auto 0 50%;width:240vw;height:150vw;max-width:none;transform:translateX(-72.222%)}
 }
+
+/* ===== v5: lively motion & interactions ===== */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--night:#2E1608;--night-2:#4A2410}
+
+/* Hero dawn micro-motion */
+.dawn-glow{transform-box:fill-box;transform-origin:center;animation:breathe 6.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.78;transform:scale(1)}50%{opacity:1;transform:scale(1.09)}}
+.dawn-rays{transform-box:view-box;transform-origin:1040px 760px;animation:raypulse 6.5s ease-in-out infinite}
+@keyframes raypulse{0%,100%{opacity:.72;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.dawn-clouds .cloud{fill:#fff}
+.cloud-a{animation:drift 38s ease-in-out infinite alternate}
+.cloud-b{animation:drift 52s ease-in-out infinite alternate-reverse}
+.cloud-c{animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(60px)}}
+.par{transition:transform .12s linear}
+.par-sun{transform:translateY(calc(var(--sy,0px) * .10))}
+.par-hills{transform:translateY(calc(var(--sy,0px) * .03))}
+.brand img,.hero-logo{transition:transform .45s var(--spring);transform-origin:50% 80%}
+.seal{transition:transform .45s var(--spring);cursor:pointer}
+.brand:hover img,.hero-logo:hover{transform:rotate(-4deg) scale(1.05)}
+.brand:hover .seal{transform:rotate(8deg) scale(1.12)}
+.bounce{animation:springpop .7s var(--spring)}
+@keyframes springpop{0%{transform:scale(1) rotate(0)}30%{transform:scale(1.22) rotate(-10deg)}60%{transform:scale(.94) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
+
+/* Night-to-dawn timeline */
+.dawn-flow{--p:0;position:relative;margin-top:-1px;padding:56px 0 60px;color:#FBEFD9;overflow:hidden;
+  background:linear-gradient(180deg,#3A1C0B 0%,#58280F 38%,#9A5418 72%,#E08A24 100%)}
+.dawn-flow::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--p);transition:opacity 1.2s ease;
+  background:radial-gradient(60% 70% at 85% 100%,rgba(249,198,90,.55),transparent 70%)}
+.dawn-flow .wrap{position:relative}
+.dawn-flow .sec-head{margin-bottom:26px}
+.dawn-flow .sec-kicker{color:var(--gold)}
+.dawn-flow h2{color:#fff}
+.dawn-flow .sec-head p{color:#F4E3C4}
+.flow{position:relative;display:grid;gap:18px;list-style:none;margin:0;padding:0}
+.flow-track{position:absolute;left:31px;top:26px;bottom:26px;width:4px;border-radius:2px;background:rgba(255,255,255,.16)}
+.flow-track span{display:block;width:100%;height:calc(var(--p) * 100%);border-radius:2px;background:linear-gradient(180deg,#8C6A4A,var(--gold),#FFD98A);transition:height 1.4s cubic-bezier(.2,.7,.2,1)}
+.flow-step{position:relative;display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;opacity:.55;transform:translateY(10px);transition:opacity .6s ease,transform .6s var(--spring);transition-delay:calc(var(--i) * .35s)}
+.dawn-flow.lit .flow-step{opacity:1;transform:none}
+.flow-ico{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#3E1D0B;border:2px solid rgba(235,197,112,.55);box-shadow:0 0 0 6px rgba(58,28,11,.55);position:relative;z-index:1}
+.flow-step:nth-child(3) .flow-ico,.flow-step:nth-of-type(2) .flow-ico{background:#5A2E12}
+.flow-step:last-child .flow-ico{background:#8A4A16;border-color:#FFD98A}
+.dawn-flow.lit .flow-ico{animation:icopop .7s var(--spring) both;animation-delay:calc(var(--i) * .35s + .2s)}
+@keyframes icopop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.flow-ico svg{width:36px;height:36px}
+.flow-time{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;color:var(--gold)}
+.flow-step h3{color:#fff;font-size:1.3rem;font-weight:900;margin:0 0 2px}
+.flow-step p{margin:0;color:#F6E6C8;font-size:.98rem;line-height:1.65}
+@media(min-width:860px){
+  .flow{grid-template-columns:repeat(3,1fr);gap:28px}
+  .flow-track{left:10%;right:10%;top:31px;bottom:auto;width:auto;height:4px}
+  .flow-track span{height:100%;width:calc(var(--p) * 100%);background:linear-gradient(90deg,#8C6A4A,var(--gold),#FFD98A);transition:width 1.6s cubic-bezier(.2,.7,.2,1),height 0s}
+  .flow-step{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}
+}
+
+/* Duck selector */
+.picker{margin-top:34px;background:#FFF9EE;border:1px solid var(--line);border-radius:22px;padding:22px 18px 20px;box-shadow:0 8px 26px rgba(88,40,15,.07)}
+.picker-head{text-align:center;margin-bottom:8px}
+.picker-head h3{font-size:clamp(1.3rem,4.5vw,1.6rem);font-weight:900}
+.picker-head p{margin:6px auto 0;color:var(--muted);font-size:.98rem}
+.picker-grid{display:grid;gap:14px}
+.duck-stage{position:relative;max-width:520px;margin:0 auto;width:100%}
+.duck-svg{width:100%;height:auto;overflow:visible}
+.duck-svg .region{transition:opacity .3s ease;opacity:0;transform-box:fill-box;transform-origin:center}
+.duck-svg .region.on{opacity:1;animation:regionpop .55s var(--spring)}
+@keyframes regionpop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+.duck-svg .whole-ring{opacity:0;transition:opacity .3s}
+.duck-svg[data-part="whole"] .whole-ring,.duck-svg[data-shop="roast"] .whole-ring{opacity:1}
+.hotspot{cursor:pointer;outline:none}
+.hotspot .dot{fill:#fff;stroke:#58280F;stroke-width:3;transition:transform .35s var(--spring),fill .2s;transform-box:fill-box;transform-origin:center}
+.hotspot .ring{fill:none;stroke:#F39B21;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+.hotspot:hover .dot,.hotspot:focus-visible .dot{transform:scale(1.25)}
+.hotspot.on .dot{fill:#F39B21;transform:scale(1.2)}
+.hotspot.on .ring{animation:ping 1.6s ease-out infinite}
+@keyframes ping{0%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(2.1)}}
+.hotspot:focus-visible .dot{stroke:#C92116;stroke-width:4}
+.hotspot text{font-family:var(--sans);font-weight:700;font-size:22px;fill:#58280F;pointer-events:none}
+.duck-svg .feather-hi{opacity:0;transition:opacity .3s}
+.duck-svg[data-part="offal"] .feather-hi,.duck-svg[data-shop="factory"] .feather-hi{opacity:1}
+.pick-group{margin-top:6px}
+.pick-label{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--brown);font-size:.95rem;margin:10px 0 8px}
+.pick-label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{appearance:none;border:1.5px solid var(--line);background:#fff;color:var(--brown);font:inherit;font-weight:700;font-size:.95rem;
+  border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;transition:transform .35s var(--spring),background .2s,border-color .2s,box-shadow .2s,color .2s}
+.pill:hover{transform:translateY(-2px);border-color:var(--orange);box-shadow:0 4px 10px rgba(88,40,15,.10)}
+.pill:active{transform:scale(.94)}
+.pill[aria-pressed="true"]{background:var(--brown);border-color:var(--brown);color:#fff;box-shadow:0 4px 0 rgba(243,155,33,.55)}
+.pill[aria-pressed="true"]::before{content:"✓ ";color:var(--gold)}
+.pill:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.rec{margin-top:16px;background:var(--brown);color:var(--cream);border-radius:18px;padding:18px 18px 16px;position:relative;overflow:hidden}
+.rec::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(243,155,33,.35),transparent 70%)}
+.rec-chips{display:flex;flex-wrap:wrap;gap:6px;position:relative}
+.rec-chip{font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 10px;background:rgba(235,197,112,.18);color:var(--gold);border:1px solid rgba(235,197,112,.45)}
+.rec h4{font-family:var(--serif);color:#fff;font-size:1.25rem;margin:8px 0 4px;position:relative}
+.rec p{margin:0;color:#F6E6C8;font-size:.98rem;line-height:1.7;position:relative}
+.rec.swap h4,.rec.swap p,.rec.swap .rec-chips{animation:recin .45s ease both}
+@keyframes recin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rec .call-btn{margin-top:14px;position:relative}
+@media(min-width:860px){
+  .picker{padding:30px 32px 28px}
+  .picker-grid{grid-template-columns:1.05fr 1fr;gap:30px;align-items:center}
+}
+
+/* Tactile hovers */
+.call-btn,.nav-call,.line-btn,.sticky-call a{transition:transform .35s var(--spring),box-shadow .25s,filter .2s}
+.call-btn:hover,.nav-call:hover,.line-btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 18px rgba(88,40,15,.18)}
+.call-btn:active,.nav-call:active,.line-btn:active,.sticky-call a:active,.pill:active{transform:scale(.95)}
+.card,.steps li{transition:transform .4s var(--spring),box-shadow .3s}
+@media(hover:hover){.card:hover,.steps li:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(88,40,15,.12)}}
+.card:active{transform:scale(.985)}
+.hero-facts li{transition:transform .35s var(--spring),background .2s}
+.hero-facts li:hover{transform:translateY(-2px) rotate(-1.5deg);background:#fff}
+
+/* Scroll reveals (only when JS is active) */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s var(--spring);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+/* FAQ accordion with + */
+summary::after{content:"+";border:0;width:28px;height:28px;right:0;top:50%;display:grid;place-items:center;font-family:var(--sans);font-weight:500;font-size:1.7rem;line-height:1;color:var(--orange);
+  transform:translateY(-50%) rotate(0deg);transition:transform .35s var(--spring),background .2s;border-radius:50%}
+details[open] summary::after{transform:translateY(-50%) rotate(135deg)}
+summary:hover::after{background:var(--cream-2)}
+details{transition:box-shadow .3s,border-color .3s}
+details[open]{border-color:var(--gold);box-shadow:0 6px 18px rgba(88,40,15,.07)}
+.faq-panel{overflow:hidden}
+.faq-panel.anim{transition:height .38s cubic-bezier(.2,.7,.2,1)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .js .rv{opacity:1;transform:none}
+  .par-sun,.par-hills{transform:none}
+  .flow-step{opacity:1;transform:none}
+}
+
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 
@@ -377,8 +512,14 @@ body{padding-bottom:84px}
       </linearGradient>
     </defs>
     <rect width="1440" height="900" fill="url(#sky)"/>
-    <circle cx="1040" cy="760" r="330" fill="url(#glow)"/>
-    <g stroke="#F39B21" stroke-width="7" stroke-linecap="round" opacity=".85">
+    <g class="dawn-clouds" aria-hidden="true">
+      <g class="cloud cloud-a" opacity=".55"><ellipse cx="760" cy="470" rx="120" ry="20"/><ellipse cx="820" cy="452" rx="70" ry="22"/></g>
+      <g class="cloud cloud-b" opacity=".45"><ellipse cx="1240" cy="400" rx="110" ry="18"/><ellipse cx="1190" cy="386" rx="60" ry="20"/></g>
+      <g class="cloud cloud-c" opacity=".5"><ellipse cx="330" cy="400" rx="100" ry="16"/><ellipse cx="380" cy="386" rx="56" ry="18"/></g>
+    </g>
+    <g class="par par-sun">
+    <circle class="dawn-glow" cx="1040" cy="760" r="330" fill="url(#glow)"/>
+    <g class="dawn-rays" stroke="#F39B21" stroke-width="7" stroke-linecap="round" opacity=".85">
       <line x1="1040" y1="560" x2="1040" y2="610"/>
       <line x1="955" y1="590" x2="975" y2="632"/>
       <line x1="1125" y1="590" x2="1105" y2="632"/>
@@ -388,6 +529,8 @@ body{padding-bottom:84px}
       <line x1="1220" y1="745" x2="1175" y2="750"/>
     </g>
     <path d="M1040 640 a120 120 0 0 1 120 120 l-240 0 a120 120 0 0 1 120 -120z" fill="url(#sun)"/>
+    </g>
+    <g class="par par-hills">
     <!-- far hills -->
     <path d="M0 760 C160 720 300 700 460 730 C600 756 700 720 840 735 C980 750 1100 705 1240 725 C1340 740 1400 735 1440 730 L1440 900 L0 900Z" fill="#EBCF98" opacity=".8"/>
     <!-- mid hills -->
@@ -400,6 +543,7 @@ body{padding-bottom:84px}
       <path d="M-40 905 C300 860 640 872 1480 846"/>
       <path d="M-40 905 C320 880 700 890 1480 866"/>
       <path d="M-40 905 C340 898 760 906 1480 884"/>
+    </g>
     </g>
   </svg>
 
@@ -432,6 +576,32 @@ body{padding-bottom:84px}
         <li>冷凍全台配送</li>
       </ul>
     </div>
+  </div>
+</section>
+
+<!-- ===== Night-to-dawn timeline ===== -->
+<section class="dawn-flow" id="fresh-flow" aria-labelledby="flow-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">FROM NIGHT TO DAWN</span>
+      <h2 id="flow-title">當夜現宰，晨曦直送</h2>
+      <p>從深夜到清晨，生鮮土番鴨一路新鮮送到店。</p>
+    </div>
+    <ol class="flow">
+      <div class="flow-track" aria-hidden="true"><span></span></div>
+      <li class="flow-step" style="--i:0">
+        <div class="flow-ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#EBC570" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M38 29.5A15 15 0 1 1 18.5 10a12 12 0 0 0 19.5 19.5z" fill="#EBC570" fill-opacity=".18"/><path d="M34 8v6M31 11h6" stroke="#F39B21"/><circle cx="40" cy="19" r="1.4" fill="#F39B21" stroke="none"/></svg></div>
+        <div><span class="flow-time">深夜</span><h3>深夜現宰</h3><p>生鮮土番鴨於當夜屠宰，不放隔夜，保留鮮度與口感。</p></div>
+      </li>
+      <li class="flow-step" style="--i:1">
+        <div class="flow-ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#EBC570" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="25" r="14"/><path d="M24 17v8l5 3"/><path d="M19 7h10"/></svg></div>
+        <div><span class="flow-time">凌晨</span><h3>凌晨配送</h3><p>屠宰後於凌晨出發配送，配合餐廳與攤商一早備料的節奏。</p></div>
+      </li>
+      <li class="flow-step" style="--i:2">
+        <div class="flow-ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#FFD98A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 34a11 11 0 0 1 22 0" fill="#F39B21" fill-opacity=".55"/><path d="M8 34h32M24 12v5M12 18l3.5 3.5M36 18l-3.5 3.5M7 27h5M36 27h5"/></svg></div>
+        <div><span class="flow-time">晨曦</span><h3>晨曦直送到店</h3><p>生鮮當夜現宰、凌晨直送；高雄、鄰近縣市及各地區皆可洽詢配送。</p></div>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -498,6 +668,100 @@ body{padding-bottom:84px}
           <li>全台各縣市皆可配送</li>
         </ul>
       </article>
+    </div>
+
+    <!-- Interactive duck selector -->
+    <div class="picker rv" id="duck-picker">
+      <div class="picker-head">
+        <h3>鴨部位 × 店型 快選</h3>
+        <p>點選鴨子身上的圓點，或下方的選項，看看適合您的供應方式。</p>
+      </div>
+      <div class="picker-grid">
+        <div class="duck-stage">
+          <svg class="duck-svg" data-part="whole" viewBox="0 0 640 440" role="group" aria-label="鴨部位示意圖，可點選部位">
+            <defs><clipPath id="duckBodyClip"><path d="M196 214 C186 170 232 140 286 146 C318 150 336 168 356 176 C392 160 420 128 436 104 C444 128 436 168 414 196 C438 206 446 236 430 262 C406 300 340 330 276 328 C214 326 176 292 176 252 C176 236 184 222 196 214Z"/></clipPath></defs>
+            <g stroke="#58280F" stroke-width="4" stroke-linecap="round" fill="none" aria-hidden="true">
+              <path d="M262 326 v34 M318 330 v30"/>
+              <g stroke="#F39B21" stroke-width="5" stroke-linejoin="round"><path d="M262 360 l-22 12 M262 360 l4 14 M262 360 l22 8"/><path d="M318 360 l-20 12 M318 360 l6 14 M318 360 l22 8"/></g>
+            </g>
+            <path d="M200 226 C196 192 186 160 182 132 C176 100 190 70 220 64 C250 58 272 78 270 104 C268 124 256 136 246 146 C238 168 236 200 238 230Z" fill="#FFF9EE" stroke="#58280F" stroke-width="4" stroke-linejoin="round"/>
+            <path class="whole-ring" d="M196 214 C186 170 232 140 286 146 C318 150 336 168 356 176 C392 160 420 128 436 104 C444 128 436 168 414 196 C438 206 446 236 430 262 C406 300 340 330 276 328 C214 326 176 292 176 252 C176 236 184 222 196 214Z" fill="none" stroke="#F39B21" stroke-width="12" stroke-opacity=".35" stroke-linejoin="round" transform="translate(0 0)"/>
+            <path d="M196 214 C186 170 232 140 286 146 C318 150 336 168 356 176 C392 160 420 128 436 104 C444 128 436 168 414 196 C438 206 446 236 430 262 C406 300 340 330 276 328 C214 326 176 292 176 252 C176 236 184 222 196 214Z" fill="#FFF9EE" stroke="#58280F" stroke-width="4" stroke-linejoin="round"/>
+            <g clip-path="url(#duckBodyClip)" aria-hidden="true">
+              <path class="region" data-region="breast" d="M168 238 C200 228 226 250 228 282 C230 306 216 324 196 332 L160 334 L160 240Z" fill="#F39B21" opacity=".55"/>
+              <ellipse class="region" data-region="leg" cx="292" cy="302" rx="44" ry="28" fill="#EBC570"/>
+              <path class="region" data-region="wing" d="M236 214 C262 196 312 196 344 214 C366 226 366 258 340 272 C306 290 256 284 234 262 C220 248 220 226 236 214Z" fill="#F39B21" opacity=".5"/>
+              <path class="region" data-region="frame" d="M356 176 C392 160 420 128 436 104 C444 128 436 168 414 196 C440 214 444 250 420 276 C404 250 380 236 352 230 C366 214 364 192 356 176Z" fill="#EBC570" opacity=".9"/>
+            </g>
+            <g stroke="#58280F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+              <path d="M236 214 C262 196 312 196 344 214 C366 226 366 258 340 272 C306 290 256 284 234 262 C220 248 220 226 236 214Z"/>
+              <path d="M262 232 C286 226 316 228 336 240" stroke-width="2.5"/>
+              <path d="M256 252 C282 250 312 252 330 260" stroke-width="2.5"/>
+              <path d="M404 150 C414 140 424 126 430 114 M412 176 C424 164 432 150 436 134" stroke-width="2.5"/>
+              <path fill="#F39B21" d="M186 92 C160 90 132 96 122 104 C134 116 160 118 184 114 Z"/>
+              <path d="M128 104 C146 106 164 106 182 104" stroke-width="2.5"/>
+              <path d="M236 66 C240 54 250 50 256 52 M248 64 C256 56 264 56 268 60" stroke-width="3"/>
+            </g>
+            <circle cx="226" cy="92" r="6" fill="#58280F" aria-hidden="true"/>
+            <circle cx="228" cy="90" r="2" fill="#fff" aria-hidden="true"/>
+            <ellipse cx="214" cy="112" rx="12" ry="7" fill="#F6C27A" opacity=".55" aria-hidden="true"/>
+            <!-- feathers: 副產物與羽毛 -->
+            <g class="feather-hi" aria-hidden="true"><circle cx="506" cy="262" r="62" fill="#F39B21" opacity=".18"/></g>
+            <g fill="#EBC570" stroke="#58280F" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
+              <path d="M470 250 C486 226 512 214 532 214 C528 236 510 258 486 266 C478 268 470 260 470 250Z"/>
+              <path d="M476 256 C494 244 510 232 526 220" fill="none" stroke-width="2"/>
+              <path d="M486 300 C506 286 530 284 546 292 C534 308 512 316 494 312 C486 310 482 304 486 300Z" fill="#FBEBCB"/>
+            </g>
+            <path d="M150 382 C240 374 360 374 470 382" stroke="#EBC570" stroke-width="5" fill="none" stroke-linecap="round" aria-hidden="true"/>
+            <!-- hotspots -->
+            <g class="hotspot" data-part="whole" role="button" tabindex="0" aria-label="全鴨" aria-pressed="true">
+              <circle class="ring" cx="262" cy="160" r="13"/><circle class="dot" cx="262" cy="160" r="11"/>
+            </g>
+            <g class="hotspot" data-part="breast" role="button" tabindex="0" aria-label="鴨胸" aria-pressed="false">
+              <circle class="ring" cx="200" cy="286" r="13"/><circle class="dot" cx="200" cy="286" r="11"/>
+            </g>
+            <g class="hotspot" data-part="leg" role="button" tabindex="0" aria-label="鴨腿" aria-pressed="false">
+              <circle class="ring" cx="292" cy="302" r="13"/><circle class="dot" cx="292" cy="302" r="11"/>
+            </g>
+            <g class="hotspot" data-part="wing" role="button" tabindex="0" aria-label="鴨翅／鴨架" aria-pressed="false">
+              <circle class="ring" cx="292" cy="240" r="13"/><circle class="dot" cx="292" cy="240" r="11"/>
+            </g>
+            <g class="hotspot" data-part="offal" role="button" tabindex="0" aria-label="內臟／副產物與羽毛" aria-pressed="false">
+              <circle class="ring" cx="506" cy="262" r="13"/><circle class="dot" cx="506" cy="262" r="11"/>
+            </g>
+          </svg>
+        </div>
+        <div class="picker-controls">
+          <div class="pick-group">
+            <div class="pick-label" id="pick-part-label">選部位</div>
+            <div class="pills" role="group" aria-labelledby="pick-part-label">
+              <button type="button" class="pill" data-part="whole" aria-pressed="true">全鴨</button>
+              <button type="button" class="pill" data-part="breast" aria-pressed="false">鴨胸</button>
+              <button type="button" class="pill" data-part="leg" aria-pressed="false">鴨腿</button>
+              <button type="button" class="pill" data-part="wing" aria-pressed="false">鴨翅／鴨架</button>
+              <button type="button" class="pill" data-part="offal" aria-pressed="false">內臟／副產物與羽毛</button>
+            </div>
+          </div>
+          <div class="pick-group">
+            <div class="pick-label" id="pick-shop-label">選店型</div>
+            <div class="pills" role="group" aria-labelledby="pick-shop-label">
+              <button type="button" class="pill" data-shop="roast" aria-pressed="false">燒臘／烤鴨店</button>
+              <button type="button" class="pill" data-shop="pot" aria-pressed="false">薑母鴨／火鍋</button>
+              <button type="button" class="pill" data-shop="stall" aria-pressed="false">滷味／夜市攤商</button>
+              <button type="button" class="pill" data-shop="factory" aria-pressed="false">食品加工／飼料廠</button>
+            </div>
+          </div>
+          <div class="rec" id="rec" aria-live="polite">
+            <div class="rec-chips" id="rec-chips"><span class="rec-chip">全鴨</span></div>
+            <h4 id="rec-title">全鴨</h4>
+            <p id="rec-text">生鮮土番鴨全鴨與各類鴨部位皆可配合，當夜現宰、凌晨直送；冷凍全鴨及各類鴨部位全台各縣市皆可配送。實際規格、起訂量與批發價格依當日行情與需求報價。</p>
+            <a class="call-btn" href="tel:+886936841497" aria-label="撥打訂貨專線 0936-841-497 洽陳先生">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+              打電話洽陳先生 0936-841-497
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
     <p class="sub-note">除主力生鮮與冷凍鴨肉外，亦可視產能配合鴨內臟、副產物與羽毛等相關批發洽詢；實際規格、起訂量與批發價格依當日行情與需求報價，歡迎來電或加 LINE 洽陳先生。</p>
   </div>
@@ -676,5 +940,140 @@ body{padding-bottom:84px}
     <span>電話訂貨</span><span class="num">0936-841-497</span>
   </a>
 </div>
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO='IntersectionObserver' in window;
+
+  /* Hero parallax */
+  var hero=document.querySelector('.hero');
+  if(hero&&!reduce){
+    var ticking=false;
+    var upd=function(){ticking=false;var y=window.scrollY||window.pageYOffset;if(y<hero.offsetHeight+200){hero.style.setProperty('--sy',Math.round(y)+'px');}};
+    window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});
+  }
+
+  /* Seal / logo spring bounce on tap */
+  document.querySelectorAll('.brand, .hero-logo').forEach(function(el){
+    el.addEventListener('pointerdown',function(){
+      var targets=el.classList.contains('brand')?[el.querySelector('img'),el.querySelector('.seal')]:[el];
+      targets.forEach(function(t){if(!t)return;t.classList.remove('bounce');void t.getBoundingClientRect();t.classList.add('bounce');});
+    });
+    el.addEventListener('animationend',function(e){e.target.classList.remove('bounce');});
+  });
+
+  /* Night-to-dawn timeline */
+  var flow=document.querySelector('.dawn-flow');
+  if(flow){
+    var light=function(){flow.classList.add('lit');flow.style.setProperty('--p','1');};
+    if(hasIO&&!reduce){
+      var fo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){light();fo.disconnect();}});},{threshold:.3});
+      fo.observe(flow);
+    }else light();
+  }
+
+  /* Staggered scroll reveals */
+  var groups=document.querySelectorAll('.sec-head, .cards, .steps, .info-table, .faq-list, .contact-grid, .order-cta, .picker, .sub-note');
+  var items=[];
+  groups.forEach(function(g){
+    if(g.matches('.cards, .steps, .faq-list')){
+      Array.prototype.forEach.call(g.children,function(c,i){c.classList.add('rv');c.style.setProperty('--d',(Math.min(i,5)*0.09)+'s');items.push(c);});
+    }else{g.classList.add('rv');items.push(g);}
+  });
+  if(hasIO&&!reduce){
+    var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(i){ro.observe(i);});
+    /* safety: reveal anything already scrolled past */
+    window.addEventListener('scroll',function(){items.forEach(function(i){if(!i.classList.contains('in')&&i.getBoundingClientRect().bottom<0)i.classList.add('in');});},{passive:true});
+  }else items.forEach(function(i){i.classList.add('in');});
+
+  /* FAQ smooth accordion */
+  document.querySelectorAll('.faq-list details').forEach(function(d){
+    var sum=d.querySelector('summary');
+    var panel=document.createElement('div');panel.className='faq-panel';
+    while(sum.nextSibling)panel.appendChild(sum.nextSibling);
+    d.appendChild(panel);
+    var busy=false;
+    sum.addEventListener('click',function(ev){
+      if(reduce||!panel.animate&&false){return;}
+      ev.preventDefault();
+      if(busy)return;
+      busy=true;
+      var open=d.open;
+      panel.classList.add('anim');
+      if(open){
+        panel.style.height=panel.scrollHeight+'px';
+        requestAnimationFrame(function(){panel.style.height='0px';});
+        var end=function(){d.open=false;panel.style.height='';panel.classList.remove('anim');busy=false;panel.removeEventListener('transitionend',end);};
+        panel.addEventListener('transitionend',end);
+        setTimeout(function(){if(busy)end();},500);
+      }else{
+        d.open=true;
+        panel.style.height='0px';
+        var h=panel.scrollHeight;
+        requestAnimationFrame(function(){panel.style.height=h+'px';});
+        var end2=function(){panel.style.height='';panel.classList.remove('anim');busy=false;panel.removeEventListener('transitionend',end2);};
+        panel.addEventListener('transitionend',end2);
+        setTimeout(function(){if(busy)end2();},500);
+      }
+    });
+  });
+
+  /* Duck selector */
+  var svg=document.querySelector('.duck-svg');
+  if(svg){
+    var parts={
+      whole:{label:'全鴨',text:'生鮮土番鴨全鴨與各類鴨部位皆可配合，當夜現宰、凌晨直送；冷凍全鴨及各類鴨部位全台各縣市皆可配送。'},
+      breast:{label:'鴨胸',text:'鴨胸等各類鴨部位皆可洽詢。生鮮土番鴨當夜現宰、凌晨直送；冷凍各類鴨部位全台各縣市皆可配送。'},
+      leg:{label:'鴨腿',text:'鴨腿等各類鴨部位皆可洽詢。生鮮土番鴨當夜現宰、凌晨直送；冷凍各類鴨部位全台各縣市皆可配送。'},
+      wing:{label:'鴨翅／鴨架',text:'鴨翅、鴨架等各類鴨部位皆可洽詢。生鮮土番鴨當夜現宰、凌晨直送；冷凍各類鴨部位全台各縣市皆可配送。'},
+      offal:{label:'內臟／副產物與羽毛',text:'鴨內臟、副產物與羽毛非主力品項，除主力生鮮與冷凍鴨肉外，可視產能配合相關批發洽詢。'}
+    };
+    var shops={
+      roast:{label:'燒臘／烤鴨店',text:'燒臘店、烤鴨店等餐飲業者，可洽詢生鮮與冷凍全鴨及各類鴨部位。'},
+      pot:{label:'薑母鴨／火鍋',text:'薑母鴨、火鍋等餐飲業者，可洽詢生鮮與冷凍全鴨及各類鴨部位。'},
+      stall:{label:'滷味／夜市攤商',text:'滷味店與夜市攤商，適合需要穩定批發進貨、彈性配貨的生鮮與冷凍鴨肉。'},
+      factory:{label:'食品加工／飼料廠',text:'食品加工廠、飼料／寵物食品與相關原料業者，可洽詢鴨內臟、副產物或羽毛等批發需求。'}
+    };
+    var shopRegion={roast:'whole',pot:'whole',stall:'leg',factory:'offal'};
+    var state={part:'whole',shop:null};
+    var rec=document.getElementById('rec'),chips=document.getElementById('rec-chips'),title=document.getElementById('rec-title'),text=document.getElementById('rec-text');
+    function render(animate){
+      var p=state.part, s=state.shop;
+      svg.setAttribute('data-part',p);
+      if(s)svg.setAttribute('data-shop',s);else svg.removeAttribute('data-shop');
+      var hi=p;
+      svg.querySelectorAll('.region').forEach(function(r){
+        var k=r.getAttribute('data-region');
+        var on=(hi==='wing')?(k==='wing'||k==='frame'):(k===hi);
+        if(hi==='whole'||hi==='offal')on=false;
+        r.classList.remove('on');
+        if(on){void r.getBoundingClientRect();r.classList.add('on');}
+      });
+      document.querySelectorAll('.hotspot').forEach(function(h){var on=h.getAttribute('data-part')===p;h.classList.toggle('on',on);h.setAttribute('aria-pressed',on?'true':'false');});
+      document.querySelectorAll('.pill[data-part]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-part')===p?'true':'false');});
+      document.querySelectorAll('.pill[data-shop]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-shop')===s?'true':'false');});
+      var c='<span class="rec-chip">'+parts[p].label+'</span>'+(s?'<span class="rec-chip">'+shops[s].label+'</span>':'');
+      chips.innerHTML=c;
+      title.textContent=s?parts[p].label+' × '+shops[s].label:parts[p].label;
+      var t=parts[p].text+(s?shops[s].text:'');
+      t+='實際規格、起訂量與批發價格依當日行情與需求報價。';
+      text.textContent=t;
+      if(animate&&!reduce){rec.classList.remove('swap');void rec.offsetWidth;rec.classList.add('swap');}
+    }
+    function choosePart(p){if(!parts[p])return;state.part=p;render(true);}
+    function chooseShop(s){if(!shops[s])return;state.shop=(state.shop===s)?null:s; if(state.shop&&state.part==='whole'&&s==='factory'){} render(true);}
+    document.querySelectorAll('.pill[data-part]').forEach(function(b){b.addEventListener('click',function(){choosePart(b.getAttribute('data-part'));});});
+    document.querySelectorAll('.pill[data-shop]').forEach(function(b){b.addEventListener('click',function(){chooseShop(b.getAttribute('data-shop'));});});
+    svg.querySelectorAll('.hotspot').forEach(function(h){
+      h.addEventListener('click',function(){choosePart(h.getAttribute('data-part'));});
+      h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();choosePart(h.getAttribute('data-part'));}});
+    });
+    render(false);
+  }
+})();
+</script>
 </body>
 </html>
