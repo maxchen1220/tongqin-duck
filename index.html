@@ -20,340 +20,155 @@
 <link rel="icon" href="assets/logo-icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/logo-icon.png">
 <style>
-:root{
-  --brown:#58280F; --brown-2:#6E3616; --orange:#F39B21; --gold:#EBC570;
-  --cream:#FAF3E5; --cream-2:#F4E8D2; --red:#C92116;
-  --ink:#3A2416; --muted:#6B4A33; --line:#E3CFAE;
-  --serif:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif;
-  --sans:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;
-  --wrap:1120px;
-}
+:root{--ink:#42291d;--red:#b53924;--paper:#faf5e9;--line:#d8bb91;--blue:#192c43;--song:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-html,body{overflow-x:hidden}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.75;
-  background-image:radial-gradient(rgba(88,40,15,.035) 1px,transparent 1px);background-size:6px 6px}
-img,svg{display:block;max-width:100%}
-img{height:auto}
-a{color:var(--brown)}
-h1,h2,h3{font-family:var(--serif);color:var(--brown);line-height:1.3;margin:0}
-.wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
-.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:8px 12px;z-index:99}
-.skip:focus{left:8px}
-
-/* Header */
-.site-header{position:sticky;top:0;z-index:50;background:rgba(250,243,229,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--brown)}
-.brand img{width:46px;height:auto}
-.brand-name{font-family:var(--serif);font-weight:900;font-size:1.2rem;letter-spacing:.04em;display:flex;align-items:center;gap:6px}
-.seal{display:inline-grid;place-items:center;background:var(--red);color:#fff;font-family:var(--serif);font-weight:700;
-  font-size:.7rem;line-height:1.05;width:1.7em;height:2.5em;border-radius:5px;padding:2px;text-align:center;letter-spacing:0}
-.brand small{display:block;font-family:var(--sans);font-weight:500;font-size:.7rem;letter-spacing:.08em;color:var(--muted)}
-.nav-links{display:none;list-style:none;margin:0;padding:0;gap:26px}
-.nav-links a{text-decoration:none;font-weight:500;color:var(--brown);padding:6px 0;border-bottom:2px solid transparent}
-.nav-links a:hover{border-color:var(--orange)}
-.nav-call{display:none}
-
-/* Hero */
-.hero{position:relative;overflow:hidden;isolation:isolate;padding:36px 0 0}
-.hero-bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
-.hero-inner{display:grid;gap:20px;align-items:center;padding-bottom:150px}
-.hero-logo{width:150px;margin:0 auto}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--brown);letter-spacing:.06em;font-size:.95rem}
-.eyebrow::before,.eyebrow::after{content:"";width:26px;height:2px;background:var(--orange)}
-.hero-copy{text-align:center}
-h1{font-size:clamp(1.25rem,4.6vw,1.7rem);font-weight:900;letter-spacing:.04em;margin-top:10px}
-.tagline{font-family:var(--serif);font-weight:900;color:var(--brown);font-size:clamp(1.9rem,8.6vw,3.9rem);white-space:nowrap;letter-spacing:.06em;margin:6px 0 0;line-height:1.25}
-.tagline-rule{width:min(320px,70%);height:6px;margin:10px auto 0;border-radius:3px;
-  background:linear-gradient(90deg,transparent,var(--orange),var(--gold),transparent)}
-.hero-lead{max-width:34em;margin:18px auto 0;font-size:1.05rem}
-.call-card{margin:22px auto 0;max-width:440px;background:var(--brown);color:var(--cream);border-radius:18px;padding:16px 18px 18px;
-  box-shadow:0 10px 30px rgba(88,40,15,.18);text-align:center}
-.call-card .label{font-size:.95rem;letter-spacing:.12em;color:var(--gold);font-weight:700}
-.call-number{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(2.3rem,10vw,3.2rem);letter-spacing:.03em;
-  color:#fff;text-decoration:none;line-height:1.2;white-space:nowrap}
-.call-card .hint{font-size:.92rem;color:#F4E3C4;margin:2px 0 0}
-.h1-sub{display:block;font-size:.82em;font-weight:700;margin-top:4px;letter-spacing:.06em}
-@media(min-width:860px){.h1-sub{display:inline;font-size:1em;margin-top:0}.h1-sub::before{content:"｜"}.h1-sep{display:none}}
-.call-btn{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;gap:8px;margin-top:12px;background:var(--orange);color:var(--brown);
-  font-weight:900;font-size:1.15rem;text-decoration:none;border-radius:999px;padding:12px 28px;min-height:52px}
-.call-btn:hover{filter:brightness(1.05)}
-.line-info{margin:14px auto 0;max-width:560px;display:flex;align-items:flex-start;gap:10px;background:rgba(255,255,255,.72);
-  border:1.5px solid var(--gold);border-radius:14px;padding:10px 14px;color:var(--brown);font-size:.98rem;text-align:left;line-height:1.55}
-.line-info .line-badge{flex:none;background:#06C755;color:#fff;font-weight:900;font-size:.78rem;border-radius:6px;padding:2px 7px;margin-top:3px;letter-spacing:.04em}
-.line-info strong{font-family:var(--serif);font-size:1.05em}
-.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.contact-actions .call-btn{margin-top:0}
-.line-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--brown);color:var(--brown);
-  font-weight:900;font-size:1.05rem;text-decoration:none;border-radius:999px;padding:10px 22px;min-height:52px;background:#fff}
-.pillar-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
-.pillar-list li{padding-left:1.4em;position:relative}
-.pillar-list li::before{content:"✓";position:absolute;left:0;color:#B5651A;font-weight:900}
-.pillar .icon{margin-bottom:12px}
-.sub-note{max-width:820px;margin:22px auto 0;padding:14px 18px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.95rem;line-height:1.8}
-.sub-note + .note{margin-top:6px}
-.hero-facts{list-style:none;padding:0;margin:20px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px}
-.hero-facts li{background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.95rem;font-weight:500}
-
-/* Sections */
-section{padding:64px 0;scroll-margin-top:72px}
-.sec-head{text-align:center;margin-bottom:32px}
-.sec-kicker{font-weight:700;color:#B5651A;letter-spacing:.2em;font-size:.85rem}
-.sec-head h2{font-size:clamp(1.7rem,5vw,2.3rem);font-weight:900;letter-spacing:.06em;margin-top:4px}
-.sec-head h2::after{content:"";display:block;width:56px;height:3px;background:var(--orange);margin:12px auto 0;border-radius:2px}
-.sec-head p{margin:14px auto 0;max-width:38em;color:var(--muted)}
-
-.cards{display:grid;gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px;box-shadow:0 2px 0 rgba(88,40,15,.04)}
-.card h3{font-size:1.25rem;font-weight:900;margin-bottom:6px}
-.card p{margin:0}
-.icon{width:52px;height:52px;border-radius:14px;background:var(--cream-2);display:grid;place-items:center;margin-bottom:12px}
-.icon svg{width:30px;height:30px}
-
-#why{background:linear-gradient(180deg,var(--cream),#FBF6EC)}
-.why-grid{grid-template-columns:1fr}
-@media(min-width:720px){.why-grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1000px){.why-grid{grid-template-columns:repeat(4,1fr)}}
-
-#products{background:var(--cream-2)}
-.prod-grid{grid-template-columns:1fr}
-@media(min-width:720px){.prod-grid{grid-template-columns:repeat(2,1fr)}}
-.prod{position:relative;overflow:hidden}
-.prod .tag{position:absolute;top:14px;right:14px;font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--brown);color:var(--gold)}
-.prod-list{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px}
-.prod-list li{background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-weight:500}
-.note{margin:18px 0 0;text-align:center;color:var(--muted);font-size:.95rem}
-
-.serve-grid{grid-template-columns:1fr}
-@media(min-width:860px){.serve-grid{grid-template-columns:repeat(3,1fr)}}
-.serve{display:block}
-.serve .icon{margin:0 0 12px}
-
-#area{background:var(--brown);color:var(--cream)}
-#area h2,#area h3{color:#fff}
-#area .sec-kicker{color:var(--gold)}
-#area .sec-head p{color:#EEDCBB}
-#area .sec-head h2::after{background:var(--orange)}
-.info-table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.05);border-radius:16px;overflow:hidden}
-.info-table th,.info-table td{padding:16px 18px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(235,197,112,.25)}
-.info-table th{width:34%;font-family:var(--serif);font-weight:700;color:var(--gold);white-space:nowrap}
-.info-table tr:last-child th,.info-table tr:last-child td{border-bottom:0}
-
-.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:16px}
-@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}}
-.steps li{counter-increment:s;position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px 20px 74px}
-.steps li::before{content:counter(s);position:absolute;left:20px;top:20px;width:40px;height:40px;border-radius:50%;
-  background:var(--orange);color:var(--brown);font-family:var(--serif);font-weight:900;font-size:1.3rem;display:grid;place-items:center}
-.steps h3{font-size:1.2rem;margin-bottom:4px}
-.steps p{margin:0}
-.order-cta{text-align:center;margin-top:28px}
-
-#faq{background:var(--cream-2)}
-.faq-list{max-width:820px;margin:0 auto;display:grid;gap:12px}
-details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 18px}
-summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;position:relative;font-family:var(--serif);font-weight:700;font-size:1.1rem;color:var(--brown)}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.75 "Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif}
+a,button{color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;gap:9px}
+button,summary{font:inherit;cursor:pointer}
+button{border:0;background:none;padding:0 12px}
+:focus-visible{outline:3px solid #1788cb;outline-offset:3px}
+.wrap{width:min(88%,1180px);margin:auto}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+header .wrap,nav,.actions,.row{display:flex;align-items:center;justify-content:space-between}
+header .wrap{height:86px;width:min(92%,1320px)}
+.brand,h1,h2,h3,.call,.line{font:700 25px/1.4 var(--song);letter-spacing:.04em}
+.brand img{width:60px;height:auto}
+.seal{writing-mode:vertical-rl;font:700 14px/1.3 var(--song);background:var(--red);color:white;padding:4px 2px;border-radius:4px;outline:1px solid var(--red);border:1px solid ivory;transform:rotate(4deg)}
+nav{gap:clamp(18px,2.3vw,40px);font-weight:bold}
+nav a:hover,summary:hover,.eyebrow{color:var(--red)}
+.call,.line{font-size:18px;letter-spacing:.01em;border-radius:5px;padding:0 21px;background:var(--red);color:white;min-height:58px}
+.call:hover{background:#942e1d}
+header .call{background:var(--ink);min-height:49px}
+.icon{width:22px;height:22px;fill:currentColor;flex:none}
+.line{background:var(--paper);color:var(--ink);border:1px solid}
+.line:hover{background:#f2e3c9}
+#menu{display:none}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#fcf3de}
+.land{position:absolute;bottom:0;right:0;width:100%;height:100%;z-index:-1}
+.hero .wrap{padding:clamp(58px,5vw,90px) 0 clamp(104px,9vw,156px)}
+.eyebrow{display:flex;align-items:center;gap:14px;font-weight:bold;letter-spacing:.12em}
+.eyebrow:before{content:"";width:38px;border-top:2px solid}
+h1{font-size:clamp(66px,5.8vw,98px);line-height:1.19;margin:20px 0 24px;letter-spacing:.075em}
+h1 span{color:var(--red);letter-spacing:0}
+.lead{font:700 clamp(22px,2vw,32px)/1.5 var(--song);letter-spacing:.06em}
+.hero p{font-size:19px;letter-spacing:.05em;margin:7px 0 28px}
+.actions{justify-content:flex-start;gap:14px}
+.actions .call b{font-size:23px}
+.sun{animation:rise 1.2s ease-out}
+@keyframes rise{from{transform:translateY(85px);opacity:.55}}
+.band{background:var(--ink);color:var(--paper);padding:19px 0;border-block:3px double var(--line)}
+.band .wrap{display:flex;justify-content:center;gap:4vw;align-items:center;letter-spacing:.1em}
+.band span+span{border-left:1px solid var(--line);padding-left:4vw}
+section,#top{scroll-margin-top:98px}
+.block{padding:68px 0}
+h2{font-size:clamp(30px,3vw,46px);margin:0 0 32px}
+h2 small{display:inline-block;color:var(--red);font-size:20px;border:1px solid;padding:3px 6px;margin-right:16px;vertical-align:middle}
+h3{margin:0 0 10px}
+p{margin:6px 0 16px}
+.two,.guide,.choices{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.two>div+div{border-left:1px solid var(--line);padding-left:32px}
+.guide{margin:24px 0;align-items:center;border-block:1px solid var(--line);padding:28px 0;grid-template-columns:1.2fr 1fr}
+.diagram{width:100%;display:block}
+.diagram [data-part],.diagram [data-label]{cursor:pointer}
+.diagram.whole [data-part],.diagram.whole use[href="#cutProfile"]{fill:#f5ceae}
+.diagram.whole .contour{stroke:var(--red);stroke-width:2;fill:none!important}
+.diagram .selected{fill:#da5638}
+.diagram [data-label] path{fill:none;stroke:currentColor;stroke-width:1;pointer-events:none}
+.diagram [aria-pressed=true]{fill:var(--red)}
+.diagram [data-label]:focus-visible{outline:2px solid var(--red)}
+.choices{grid-template-columns:repeat(3,1fr);gap:6px}
+.choices button,.filters button{border:1px solid #af916c;font-weight:bold;padding:5px}
+button[aria-pressed=true],.choices button:hover,.filters button:hover{background:var(--ink);color:white}
+#info{min-height:195px;padding-top:22px}
+#info h3{color:var(--red)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.filters button{padding-inline:16px}
+#delivery,#faq{background:#f2e7d2}
+#delivery p:last-child{margin-bottom:0}
+#delivery .two{border-block:1px solid var(--line);padding:24px 0;margin-bottom:24px}
+#story{background:var(--blue);color:var(--paper);padding:52px 0 30px}
+#story h2{text-align:center;font-size:clamp(24px,2.35vw,40px)}
+#story{padding-bottom:0}
+#story h2{width:90%;margin:0 auto}
+.stage{background:linear-gradient(var(--start),var(--sky) 30%,var(--end) 54%);color:white}
+.stage svg{display:block;width:100%;height:max(198px,20vw)}
+.stage .wrap{padding:12px 0 30px;text-align:center}
+.stage h3{color:#ffda99;margin:0 0 6px}
+.stage p{margin:0}
+.stage:last-child{color:var(--ink)}
+.stage:last-child h3{color:#952f1b}
+@supports(animation-timeline:view()){
+.stage{view-timeline:--landscape}
+.truck,.daybreak{animation:drive linear both;animation-timeline:--landscape;animation-range:entry 0% cover 75%}
+.daybreak{animation-name:sunrise}
+@keyframes drive{from{transform:translateX(-90px)}to{transform:translateX(90px)}}
+@keyframes sunrise{from{transform:translateY(65px)}}
+}
+details{border-top:1px solid #c8ab84}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;font-weight:bold;padding:14px 0;gap:14px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";position:absolute;right:6px;top:50%;width:10px;height:10px;border-right:2.5px solid var(--orange);border-bottom:2.5px solid var(--orange);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
-details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
-details p{margin:0 0 16px}
-
-.contact-grid{display:grid;gap:20px}
-@media(min-width:860px){.contact-grid{grid-template-columns:1fr 1.2fr;align-items:stretch}}
-.contact-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 22px}
-.contact-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px}
-.contact-card dt{font-weight:700;color:var(--brown);white-space:nowrap}
-.contact-card dd{margin:0}
-.contact-card .big-tel{font-family:var(--serif);font-weight:900;font-size:1.9rem;text-decoration:none;color:var(--red);white-space:nowrap}
-.map{border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:320px;background:var(--cream-2)}
-.map-link{text-align:right;margin:10px 0 0;font-weight:700}
-.map iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
-
-footer{background:var(--brown);color:#F4E3C4;padding:36px 0 28px;text-align:center;font-size:.95rem}
-footer .f-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px}
-footer img{width:64px;background:var(--cream);border-radius:14px;padding:6px}
-footer .f-name{font-family:var(--serif);font-weight:900;font-size:1.3rem;color:#fff;letter-spacing:.06em}
-footer a{color:var(--gold)}
-footer p{margin:4px 0}
-.preview-note{display:inline-block;margin-top:12px;border:1px dashed var(--gold);border-radius:8px;padding:4px 12px;font-size:.85rem}
-
-/* Mobile sticky call */
-.sticky-call{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;align-items:center;justify-content:center;
-  background:var(--brown);padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.18)}
-.sticky-call a{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--orange);color:var(--brown);
-  text-decoration:none;font-weight:900;border-radius:999px;min-height:54px;font-size:1.15rem}
-.sticky-call .num{font-family:var(--serif);font-size:1.35rem;letter-spacing:.02em}
-body{padding-bottom:84px}
-
-@media(min-width:860px){
-  .nav-links{display:flex}
-  .nav-call{display:inline-flex;align-items:center;gap:8px;background:var(--brown);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:8px 18px}
-  .nav-call .num{font-family:var(--serif);color:var(--gold);font-size:1.1rem}
-  .hero{padding-top:56px}
-  .hero-inner{grid-template-columns:minmax(260px,380px) 1fr;gap:40px;padding-bottom:230px}
-  .hero-logo{width:100%;max-width:360px}
-  .hero-copy{text-align:left}
-  .tagline-rule{margin-left:0}
-  .hero-lead{margin-left:0}
-  .call-card{margin-left:0;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:18px;max-width:560px;text-align:left;padding:18px 22px}
-  .call-card .label{grid-column:1}
-  .call-number{grid-column:1}
-  .call-card .hint{grid-column:1}
-  .call-btn{grid-column:2;grid-row:1/4;margin-top:0}
-  .line-info{margin-left:0}
-  .hero-facts{justify-content:flex-start;margin-left:0}
-  .sticky-call{display:none}
-  body{padding-bottom:0}
-  section{padding:84px 0}
+summary:after{content:"＋";color:var(--red);font-size:22px}
+details[open] summary:after{content:"－"}
+details[open] p{animation:appear .2s}
+@keyframes appear{from{opacity:0;transform:translateY(-5px)}}
+details a,#contact a:not(.call){text-decoration:underline}
+iframe{width:100%;border:0;display:block}
+footer{background:var(--ink);color:white;padding:22px 0;text-align:center}
+#notice:not(:empty){position:fixed;bottom:100px;left:50%;transform:translateX(-50%);padding:14px 20px;background:var(--blue);color:white;width:min(94%,540px);z-index:7;pointer-events:none}
+@media(max-width:1100px){
+#menu{display:flex;width:48px;font-size:26px}
+nav{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--paper);gap:0;padding:12px;border-block:1px solid var(--line)}
+nav.open{display:grid;grid-template-columns:1fr 1fr}
+.hero .wrap{width:92%}
+.actions{gap:8px}.actions>*{padding-inline:12px}
+.guide{grid-template-columns:1fr 1fr}
 }
-@media(max-width:420px){
-  .info-table th,.info-table td{display:block;width:100%}
-  .info-table th{padding-bottom:0;border-bottom:0}
-  .info-table td{padding-top:4px}
+@media(min-width:901px) and (max-width:1100px){
+.hero .wrap{padding-block:40px 104px}
+h1{font-size:60px}
+.hero p{font-size:17px}
+.band .wrap{font-size:16px;gap:2vw;letter-spacing:0}
+.band span+span{padding-left:2vw}
 }
-/* Mobile/tablet: the hero is tall and narrow, so "slice" scales the artwork by height and pushes the
-   rising sun (at x=1040 of 1440) off the right edge. Draw the artwork at a fixed scale relative to
-   viewport width, bottom-aligned, with the sun centred, and leave room below the tags for it. */
-@media(max-width:859px){
-  .hero-inner{padding-bottom:max(250px,66vw)}
-  .hero-bg{inset:auto auto 0 50%;width:240vw;height:150vw;max-width:none;transform:translateX(-72.222%)}
+@media(max-width:900px){
+header .wrap{height:68px}.brand{font-size:21px;gap:6px}.brand img{width:48px}
+section,#top{scroll-margin-top:80px}
+header .call{display:none}
+html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+.hero{isolation:auto;overflow:visible;text-align:center;background:#fcf3de}
+.hero .wrap{padding:32px 0 min(64vw,375px)}
+.land{height:min(67vw,390px);width:min(148vw,865px);z-index:0}
+.art{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.eyebrow{justify-content:center;font-size:16px;letter-spacing:.04em}
+.eyebrow:after{content:"";width:24px;border-top:1px solid}
+.eyebrow:before{width:24px;border-width:1px}
+h1{font-size:clamp(48px,13vw,65px);margin:13px 0 15px;padding-left:1em}
+.lead{font-size:clamp(20px,5.5vw,26px)}
+.hero p{font-size:16px;margin:5px 0;letter-spacing:.02em}
+.hero .actions{position:fixed;bottom:0;left:0;width:100%;background:var(--paper);padding:9px 12px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:6}
+.actions .call{flex:1;flex-direction:column;gap:0;font-size:16px;line-height:1.25;position:relative;padding-left:32px}
+.actions .call .icon{position:absolute;left:6%}
+.actions .call b{font-size:20px}
+.actions .line{font-size:16px;gap:5px}
+.band .wrap{display:block;text-align:center;letter-spacing:0;width:100%}
+.band span{display:block;text-wrap:balance;padding-inline:6px}.band span+span{border:0;padding:0}
+.band{padding:12px 0}
+.block,#story{padding:36px 0}
+h2{margin-bottom:22px}h3{font-size:22px}
+.two,.guide{grid-template-columns:1fr;gap:16px}
+.two>div+div{padding:16px 0 0;border:0;border-top:1px solid var(--line)}
+.guide{padding:15px 0;margin:14px 0}
+.diagram{max-width:500px;margin:auto}
+.choices,.filters{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.filters strong{grid-column:1/-1}
+.filters button{padding:4px 0}
+#info{min-height:220px}
+#story h2{max-width:13em;margin-inline:auto;text-wrap:balance}
+#story{padding-bottom:0}
+.stage .wrap{text-align:left;padding:14px 0 28px}
 }
-
-/* ===== v5: lively motion & interactions ===== */
-:root{--spring:cubic-bezier(.34,1.56,.64,1);--night:#2E1608;--night-2:#4A2410}
-
-/* Hero dawn micro-motion */
-.dawn-glow{transform-box:fill-box;transform-origin:center;animation:breathe 6.5s ease-in-out infinite}
-@keyframes breathe{0%,100%{opacity:.78;transform:scale(1)}50%{opacity:1;transform:scale(1.09)}}
-.dawn-rays{transform-box:view-box;transform-origin:1040px 760px;animation:raypulse 6.5s ease-in-out infinite}
-@keyframes raypulse{0%,100%{opacity:.72;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
-.dawn-clouds .cloud{fill:#fff}
-.cloud-a{animation:drift 38s ease-in-out infinite alternate}
-.cloud-b{animation:drift 52s ease-in-out infinite alternate-reverse}
-.cloud-c{animation:drift 30s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(60px)}}
-.par{transition:transform .12s linear}
-.par-sun{transform:translateY(calc(var(--sy,0px) * .10))}
-.par-hills{transform:translateY(calc(var(--sy,0px) * .03))}
-.brand img,.hero-logo{transition:transform .45s var(--spring);transform-origin:50% 80%}
-.seal{transition:transform .45s var(--spring);cursor:pointer}
-.brand:hover img,.hero-logo:hover{transform:rotate(-4deg) scale(1.05)}
-.brand:hover .seal{transform:rotate(8deg) scale(1.12)}
-.bounce{animation:springpop .7s var(--spring)}
-@keyframes springpop{0%{transform:scale(1) rotate(0)}30%{transform:scale(1.22) rotate(-10deg)}60%{transform:scale(.94) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
-
-/* Night-to-dawn timeline */
-.dawn-flow{--p:0;position:relative;margin-top:-1px;padding:56px 0 60px;color:#FBEFD9;overflow:hidden;
-  background:linear-gradient(180deg,#3A1C0B 0%,#58280F 38%,#9A5418 72%,#E08A24 100%)}
-.dawn-flow::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--p);transition:opacity 1.2s ease;
-  background:radial-gradient(60% 70% at 85% 100%,rgba(249,198,90,.55),transparent 70%)}
-.dawn-flow .wrap{position:relative}
-.dawn-flow .sec-head{margin-bottom:26px}
-.dawn-flow .sec-kicker{color:var(--gold)}
-.dawn-flow h2{color:#fff}
-.dawn-flow .sec-head p{color:#F4E3C4}
-.flow{position:relative;display:grid;gap:18px;list-style:none;margin:0;padding:0}
-.flow-track{position:absolute;left:31px;top:26px;bottom:26px;width:4px;border-radius:2px;background:rgba(255,255,255,.16)}
-.flow-track span{display:block;width:100%;height:calc(var(--p) * 100%);border-radius:2px;background:linear-gradient(180deg,#8C6A4A,var(--gold),#FFD98A);transition:height 1.4s cubic-bezier(.2,.7,.2,1)}
-.flow-step{position:relative;display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;opacity:.55;transform:translateY(10px);transition:opacity .6s ease,transform .6s var(--spring);transition-delay:calc(var(--i) * .35s)}
-.dawn-flow.lit .flow-step{opacity:1;transform:none}
-.flow-ico{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#3E1D0B;border:2px solid rgba(235,197,112,.55);box-shadow:0 0 0 6px rgba(58,28,11,.55);position:relative;z-index:1}
-.flow-step:nth-child(3) .flow-ico,.flow-step:nth-of-type(2) .flow-ico{background:#5A2E12}
-.flow-step:last-child .flow-ico{background:#8A4A16;border-color:#FFD98A}
-.dawn-flow.lit .flow-ico{animation:icopop .7s var(--spring) both;animation-delay:calc(var(--i) * .35s + .2s)}
-@keyframes icopop{0%{transform:scale(.6)}100%{transform:scale(1)}}
-.flow-ico svg{width:36px;height:36px}
-.flow-time{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;color:var(--gold)}
-.flow-step h3{color:#fff;font-size:1.3rem;font-weight:900;margin:0 0 2px}
-.flow-step p{margin:0;color:#F6E6C8;font-size:.98rem;line-height:1.65}
-@media(min-width:860px){
-  .flow{grid-template-columns:repeat(3,1fr);gap:28px}
-  .flow-track{left:10%;right:10%;top:31px;bottom:auto;width:auto;height:4px}
-  .flow-track span{height:100%;width:calc(var(--p) * 100%);background:linear-gradient(90deg,#8C6A4A,var(--gold),#FFD98A);transition:width 1.6s cubic-bezier(.2,.7,.2,1),height 0s}
-  .flow-step{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}
-}
-
-/* Duck selector */
-.picker{margin-top:34px;background:#FFF9EE;border:1px solid var(--line);border-radius:22px;padding:22px 18px 20px;box-shadow:0 8px 26px rgba(88,40,15,.07)}
-.picker-head{text-align:center;margin-bottom:8px}
-.picker-head h3{font-size:clamp(1.3rem,4.5vw,1.6rem);font-weight:900}
-.picker-head p{margin:6px auto 0;color:var(--muted);font-size:.98rem}
-.picker-grid{display:grid;gap:14px}
-.duck-stage{position:relative;max-width:520px;margin:0 auto;width:100%}
-.duck-svg{width:100%;height:auto;overflow:visible}
-.duck-svg .region{transition:opacity .3s ease;opacity:0;transform-box:fill-box;transform-origin:center}
-.duck-svg .region.on{opacity:1;animation:regionpop .55s var(--spring)}
-@keyframes regionpop{0%{transform:scale(.7)}100%{transform:scale(1)}}
-.duck-svg .whole-ring{opacity:0;transition:opacity .3s}
-.duck-svg[data-part="whole"] .whole-ring,.duck-svg[data-shop="roast"] .whole-ring{opacity:1}
-.hotspot{cursor:pointer;outline:none}
-.hotspot .dot{fill:#fff;stroke:#58280F;stroke-width:3;transition:transform .35s var(--spring),fill .2s;transform-box:fill-box;transform-origin:center}
-.hotspot .ring{fill:none;stroke:#F39B21;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
-.hotspot:hover .dot,.hotspot:focus-visible .dot{transform:scale(1.25)}
-.hotspot.on .dot{fill:#F39B21;transform:scale(1.2)}
-.hotspot.on .ring{animation:ping 1.6s ease-out infinite}
-@keyframes ping{0%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(2.1)}}
-.hotspot:focus-visible .dot{stroke:#C92116;stroke-width:4}
-.hotspot text{font-family:var(--sans);font-weight:700;font-size:22px;fill:#58280F;pointer-events:none}
-.duck-svg .feather-hi{opacity:0;transition:opacity .3s}
-.duck-svg[data-part="offal"] .feather-hi,.duck-svg[data-shop="factory"] .feather-hi{opacity:1}
-.pick-group{margin-top:6px}
-.pick-label{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--brown);font-size:.95rem;margin:10px 0 8px}
-.pick-label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{appearance:none;border:1.5px solid var(--line);background:#fff;color:var(--brown);font:inherit;font-weight:700;font-size:.95rem;
-  border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;transition:transform .35s var(--spring),background .2s,border-color .2s,box-shadow .2s,color .2s}
-.pill:hover{transform:translateY(-2px);border-color:var(--orange);box-shadow:0 4px 10px rgba(88,40,15,.10)}
-.pill:active{transform:scale(.94)}
-.pill[aria-pressed="true"]{background:var(--brown);border-color:var(--brown);color:#fff;box-shadow:0 4px 0 rgba(243,155,33,.55)}
-.pill[aria-pressed="true"]::before{content:"✓ ";color:var(--gold)}
-.pill:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.rec{margin-top:16px;background:var(--brown);color:var(--cream);border-radius:18px;padding:18px 18px 16px;position:relative;overflow:hidden}
-.rec::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(243,155,33,.35),transparent 70%)}
-.rec-chips{display:flex;flex-wrap:wrap;gap:6px;position:relative}
-.rec-chip{font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 10px;background:rgba(235,197,112,.18);color:var(--gold);border:1px solid rgba(235,197,112,.45)}
-.rec h4{font-family:var(--serif);color:#fff;font-size:1.25rem;margin:8px 0 4px;position:relative}
-.rec p{margin:0;color:#F6E6C8;font-size:.98rem;line-height:1.7;position:relative}
-.rec.swap h4,.rec.swap p,.rec.swap .rec-chips{animation:recin .45s ease both}
-@keyframes recin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.rec .call-btn{margin-top:14px;position:relative}
-@media(min-width:860px){
-  .picker{padding:30px 32px 28px}
-  .picker-grid{grid-template-columns:1.05fr 1fr;gap:30px;align-items:center}
-}
-
-/* Tactile hovers */
-.call-btn,.nav-call,.line-btn,.sticky-call a{transition:transform .35s var(--spring),box-shadow .25s,filter .2s}
-.call-btn:hover,.nav-call:hover,.line-btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 18px rgba(88,40,15,.18)}
-.call-btn:active,.nav-call:active,.line-btn:active,.sticky-call a:active,.pill:active{transform:scale(.95)}
-.card,.steps li{transition:transform .4s var(--spring),box-shadow .3s}
-@media(hover:hover){.card:hover,.steps li:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(88,40,15,.12)}}
-.card:active{transform:scale(.985)}
-.hero-facts li{transition:transform .35s var(--spring),background .2s}
-.hero-facts li:hover{transform:translateY(-2px) rotate(-1.5deg);background:#fff}
-
-/* Scroll reveals (only when JS is active) */
-.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s var(--spring);transition-delay:var(--d,0s)}
-.js .rv.in{opacity:1;transform:none}
-
-/* FAQ accordion with + */
-summary::after{content:"+";border:0;width:28px;height:28px;right:0;top:50%;display:grid;place-items:center;font-family:var(--sans);font-weight:500;font-size:1.7rem;line-height:1;color:var(--orange);
-  transform:translateY(-50%) rotate(0deg);transition:transform .35s var(--spring),background .2s;border-radius:50%}
-details[open] summary::after{transform:translateY(-50%) rotate(135deg)}
-summary:hover::after{background:var(--cream-2)}
-details{transition:box-shadow .3s,border-color .3s}
-details[open]{border-color:var(--gold);box-shadow:0 6px 18px rgba(88,40,15,.07)}
-.faq-panel{overflow:hidden}
-.faq-panel.anim{transition:height .38s cubic-bezier(.2,.7,.2,1)}
-
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
-  .js .rv{opacity:1;transform:none}
-  .par-sun,.par-hills{transform:none}
-  .flow-step{opacity:1;transform:none}
-}
-
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 
 <script type="application/ld+json">
@@ -457,399 +272,571 @@ details[open]{border-color:var(--gold);box-shadow:0 6px 18px rgba(88,40,15,.07)}
 </script>
 </head>
 <body>
-<a class="skip" href="#main">跳到主要內容</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="phone" d="M6 2H3Q1 2 2 6Q5 20 19 22Q22 22 22 20V16L16 14L14 16Q10 15 8 10L10 8L8 2Z"/>
+<path id="chat" fill-rule="evenodd" d="M12 2C-1 2 -3 16 9 19L8 23Q23 17 23 10Q22 2 12 2M5 9H8V12H5ZM10 9H13V12H10ZM15 9H18V12H15Z"/>
+<g id="van" stroke="#362c24" stroke-width="2" stroke-linejoin="round">
+<path fill="#fff9e6" d="M0 0H105V68H0ZM106 19H137L157 44V68H106Z"/>
+<path fill="#426069" d="M112 25H134L148 44H112Z"/>
+<path d="M0 60H156V65H0" fill="#bf4226" stroke="none"/>
+<path d="M0 70H160M112 50h8" stroke-width="4"/>
+<g fill="#292d2b"><circle cx="26" cy="71" r="12"/><circle cx="133" cy="71" r="12"/></g>
+<g fill="#fff2d3"><circle cx="26" cy="71" r="5"/><circle cx="133" cy="71" r="5"/></g>
+<text x="32" y="45" font-size="38" fill="#af3823" stroke="none" font-family="serif" font-weight="bold">通</text></g>
+</defs></svg>
+<header><div class="wrap">
+<a class="brand" href="#top"><img width="240" height="226" alt="" src="assets/logo-mark-240.webp">通勤生鮮鴨肉<span class="seal">高雄</span></a>
+<nav id="nav"><a href="#products">鴨肉品項</a><a href="#delivery">配送訂貨</a><a href="#story">鮮送日常</a><a href="#about">關於通勤</a><a href="#faq">常見問題</a><a href="#contact">聯絡我們</a></nav>
+<a class="call" href="tel:+886936841497"><svg class="icon" viewBox="0 0 24 24"><use href="#phone"/></svg>0936-841-497</a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="選單"><svg class="icon" viewBox="0 0 24 24"><path d="M0 4h24v2H0zM0 11h24v2H0zM0 18h24v2H0z"/></svg></button>
+</div></header>
+<main id="top">
+<section class="hero" aria-label="通勤生鮮鴨肉">
+<div class="art">
+<svg class="land" viewBox="0 0 1440 700" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<pattern id="grain" width="183" height="113" patternUnits="userSpaceOnUse"><path stroke="#844d21" stroke-opacity=".14" d="
+M163 14h1M70 31h1M35 94h1M173 94h3M22 75h2M8 3h1M55 29h3M154 3h3M50 91h3M179 69h2M56 57h3M71 103h1M40 89h2M87 35h1M55 97h2M26 11h2M24 45h2M154 33h1M117 68h1M96 10h3M75 106h3M158 113h2M147 24h3M17 5h3M58 98h2M20 109h1M25 48h2M116 81h2M41 47h2M53 85h2M179 87h3M18 77h3M43 68h3M62 20h2M97 34h3M176 71h1M175 41h1M58 105h1M80 51h2M16 27h3M183 40h1M167 63h2M164 58h1M67 17h1M143 68h2M149 54h3M102 46h1M35 65h2M23 96h1M28 19h3M40 101h3M108 76h1M98 48h3M119 67h2M141 110h1M174 92h1M174 113h3M68 98h3M87 14h2M111 20h2M0 92h3M67 64h1M129 13h3M76 107h3M129 77h1M39 47h1M138 99h3M0 76h2M125 2h1M92 112h2M61 7h1M145 10h1M124 104h1M136 98h1M32 84h2M140 21h2M135 111h3M108 27h3M176 25h3M79 51h3M166 47h2M132 57h1M63 28h1M86 2h3M141 29h3M56 0h1M181 80h1M58 8h1M84 9h3M60 35h3M124 27h3M33 92h3M147 60h1M121 103h2M48 12h1M168 55h2M108 52h2M13 86h3M165 12h1M103 93h2M27 31h1M48 68h2M35 54h1M71 59h1M19 56h3M25 6h3M138 107h1M23 96h1M42 52h2M123 27h2M15 21h2M0 49h2M116 36h2M178 93h3M169 91h2M39 24h2M55 7h3M138 7h3M80 7h1M149 61h3M135 20h1M130 10h1M17 76h1M172 110h1M103 15h3M63 74h3M10 79h1M107 84h3M144 66h2M66 26h3
+"/></pattern>
+<pattern id="cut" width="11" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L11 0" stroke="#fff3c7" opacity=".19"/></pattern>
+<g id="house"><path fill="#fff1ce" d="M0 0h58v29H0z"/><path fill="#c6a068" d="M40 0h18v29H40z"/><path fill="#293f43" d="M-7 3L4 -9H50L65 3ZM6 10h8v8H6zm12 0h8v8h-8zm12 0h6v19h-6z"/></g>
+<g id="tree"><path d="M0 0V-75" stroke="#253e3c" stroke-width="4"/><path d="M0 -76Q-31 -105 -53 -68Q-30 -86 -2 -73Q-35 -79 -36 -41Q-21 -67 0 -70Q12 -41 8 -34Q21 -47 6 -72Q30 -69 41 -47Q40 -81 4 -76Q31 -95 49 -78Q30 -109 2 -80Q-5 -109 -26 -104Z" fill="#233f3e"/></g>
+<g id="bird"><path d="M0 0Q15 -2 24 9Q29 -6 50 -9Q33 -3 25 16Q12 3 0 0" fill="#42291d"/></g>
+</defs>
+<g class="sun" transform-origin="1060 320">
+<circle cx="1060" cy="320" r="188" fill="#f38a32"/>
 
-<header class="site-header">
-  <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="通勤生鮮鴨肉 首頁">
-      <img src="assets/logo-mark-transparent.png" alt="" width="408" height="385">
-      <span class="brand-name"><span>通勤生鮮鴨肉<span class="seal" aria-hidden="true">高雄</span></span></span>
-    </a>
-    <nav aria-label="主選單">
-      <ul class="nav-links">
-        <li><a href="#why">為什麼選我們</a></li>
-        <li><a href="#products">鴨肉品項</a></li>
-        <li><a href="#serve">服務對象</a></li>
-        <li><a href="#order">訂貨方式</a></li>
-        <li><a href="#faq">常見問題</a></li>
-        <li><a href="#contact">聯絡我們</a></li>
-      </ul>
-    </nav>
-    <a class="nav-call" href="tel:+886936841497"><span>訂貨專線</span><span class="num">0936-841-497</span></a>
-  </div>
-</header>
-
-<main id="main">
-<!-- ===== Hero ===== -->
-<section class="hero" id="top" aria-labelledby="hero-title">
-  <svg class="hero-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#FAF3E5"/>
-        <stop offset=".7" stop-color="#FAF0DC"/>
-        <stop offset="1" stop-color="#F8E6C4"/>
-      </linearGradient>
-      <radialGradient id="glow" cx=".5" cy=".5" r=".5">
-        <stop offset="0" stop-color="#F9C65A" stop-opacity=".75"/>
-        <stop offset=".55" stop-color="#F6B84A" stop-opacity=".28"/>
-        <stop offset="1" stop-color="#F6B84A" stop-opacity="0"/>
-      </radialGradient>
-      <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#FBD27A"/>
-        <stop offset="1" stop-color="#F39B21"/>
-      </linearGradient>
-      <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#F3D08A"/>
-        <stop offset="1" stop-color="#EBC570"/>
-      </linearGradient>
-      <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#E3B566"/>
-        <stop offset="1" stop-color="#D49E4B"/>
-      </linearGradient>
-      <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#C98E3E"/>
-        <stop offset="1" stop-color="#A8702C"/>
-      </linearGradient>
-    </defs>
-    <rect width="1440" height="900" fill="url(#sky)"/>
-    <g class="dawn-clouds" aria-hidden="true">
-      <g class="cloud cloud-a" opacity=".55"><ellipse cx="760" cy="470" rx="120" ry="20"/><ellipse cx="820" cy="452" rx="70" ry="22"/></g>
-      <g class="cloud cloud-b" opacity=".45"><ellipse cx="1240" cy="400" rx="110" ry="18"/><ellipse cx="1190" cy="386" rx="60" ry="20"/></g>
-      <g class="cloud cloud-c" opacity=".5"><ellipse cx="330" cy="400" rx="100" ry="16"/><ellipse cx="380" cy="386" rx="56" ry="18"/></g>
-    </g>
-    <g class="par par-sun">
-    <circle class="dawn-glow" cx="1040" cy="760" r="330" fill="url(#glow)"/>
-    <g class="dawn-rays" stroke="#F39B21" stroke-width="7" stroke-linecap="round" opacity=".85">
-      <line x1="1040" y1="560" x2="1040" y2="610"/>
-      <line x1="955" y1="590" x2="975" y2="632"/>
-      <line x1="1125" y1="590" x2="1105" y2="632"/>
-      <line x1="890" y1="660" x2="930" y2="685"/>
-      <line x1="1190" y1="660" x2="1150" y2="685"/>
-      <line x1="860" y1="745" x2="905" y2="750"/>
-      <line x1="1220" y1="745" x2="1175" y2="750"/>
-    </g>
-    <path d="M1040 640 a120 120 0 0 1 120 120 l-240 0 a120 120 0 0 1 120 -120z" fill="url(#sun)"/>
-    </g>
-    <g class="par par-hills">
-    <!-- far hills -->
-    <path d="M0 760 C160 720 300 700 460 730 C600 756 700 720 840 735 C980 750 1100 705 1240 725 C1340 740 1400 735 1440 730 L1440 900 L0 900Z" fill="#EBCF98" opacity=".8"/>
-    <!-- mid hills -->
-    <path d="M0 790 C120 760 250 735 380 760 C500 782 600 770 720 772 C860 774 930 745 1060 770 C1180 792 1300 750 1440 770 L1440 900 L0 900Z" fill="url(#hill1)"/>
-    <!-- near hills -->
-    <path d="M0 820 C180 790 320 800 470 812 C640 826 760 800 900 812 C1040 824 1200 790 1440 812 L1440 900 L0 900Z" fill="url(#hill2)" opacity=".9"/>
-    <!-- fields -->
-    <path d="M0 845 C260 825 520 850 760 842 C1000 834 1220 822 1440 840 L1440 900 L0 900Z" fill="url(#field)"/>
-    <g fill="none" stroke="#FBE7B8" stroke-width="5" opacity=".7" stroke-linecap="round">
-      <path d="M-40 905 C300 860 640 872 1480 846"/>
-      <path d="M-40 905 C320 880 700 890 1480 866"/>
-      <path d="M-40 905 C340 898 760 906 1480 884"/>
-    </g>
-    </g>
-  </svg>
-
-  <div class="wrap hero-inner">
-    <img class="hero-logo" src="assets/logo-mark-transparent.png" alt="通勤生鮮鴨肉標誌：鴨子與「通」字" width="408" height="385">
-    <div class="hero-copy">
-      <span class="eyebrow">高雄梓官家禽批發市場 第十線</span>
-      <h1 id="hero-title">通勤生鮮鴨肉<span class="h1-sep">｜</span><span class="h1-sub">高雄岡山 生鮮・冷凍鴨肉批發</span></h1>
-      <p class="tagline">當夜現宰，晨曦直送。</p>
-      <div class="tagline-rule" aria-hidden="true"></div>
-      <p class="hero-lead">批發生鮮土番鴨、冷凍鴨與各類鴨部位，供應燒臘店、餐廳、夜市攤商與相關業者。生鮮當夜屠宰、凌晨直送，高雄、鄰近縣市及各地區皆可洽詢配送；冷凍鴨商品全台各縣市皆可配送。</p>
-
-      <div class="call-card">
-        <span class="label">訂貨專線・電話訂購</span>
-        <a class="call-number" href="tel:+886936841497">0936-841-497</a>
-        <p class="hint">聯絡人：陳先生</p>
-        <a class="call-btn" href="tel:+886936841497" aria-label="撥打訂貨專線 0936-841-497">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
-          立即撥打
-        </a>
-      </div>
-      <p class="line-info"><span class="line-badge">LINE</span><span>電話搜尋 <strong>0936-841-497</strong> 加 LINE 洽陳先生</span></p>
-
-      <ul class="hero-facts">
-        <li>生鮮土番鴨</li>
-        <li>冷凍鴨商品</li>
-        <li>當夜現宰</li>
-        <li>凌晨配送</li>
-        <li>生鮮鄰近縣市可洽詢</li>
-        <li>冷凍全台配送</li>
-      </ul>
-    </div>
-  </div>
+<g fill="none" stroke="#dc9b4c">
+<circle cx="1060" cy="320" r="199" opacity="0.56"/>
+<circle cx="1060" cy="320" r="205" opacity="0.56"/>
+<circle cx="1060" cy="320" r="235" opacity="0.28"/>
+<circle cx="1060" cy="320" r="275" opacity="0.28"/>
+<circle cx="1060" cy="320" r="315" opacity="0.28"/>
+<circle cx="1060" cy="320" r="355" opacity="0.28"/>
+<circle cx="1060" cy="320" r="395" opacity="0.28"/>
+</g><path stroke="#e4993f" stroke-width="1.3" opacity=".54" d="
+M1270 301L1323 296
+M1268 290L1322 283
+M1267 279L1320 269
+M1264 268L1317 255
+M1261 258L1313 242
+M1258 247L1309 229
+M1254 237L1303 216
+M1249 227L1298 203
+M1244 217L1291 191
+M1238 208L1284 179
+M1232 198L1277 168
+M1226 190L1268 156
+M1219 181L1259 146
+M1211 173L1250 135
+M1203 165L1240 126
+M1195 158L1230 116
+M1186 151L1219 108
+M1177 145L1208 100
+M1168 139L1196 92
+M1159 133L1184 86
+M1149 128L1171 79
+M1139 124L1159 74
+M1128 120L1146 69
+M1118 117L1133 65
+M1107 114L1119 61
+M1096 112L1106 59
+M1085 110L1092 56
+M1074 109L1078 55
+M1063 109L1064 55
+M1052 109L1050 55
+M1041 109L1036 56
+M1030 111L1023 57
+M1019 112L1009 59
+M1008 115L995 62
+M998 118L982 66
+M987 121L969 70
+M977 125L956 76
+M967 130L943 81
+M957 135L931 88
+M948 141L919 95
+M938 147L908 102
+M930 153L896 111
+M921 160L886 120
+M913 168L875 129
+M905 176L866 139
+M898 184L856 149
+M891 193L848 160
+M885 202L840 171
+M879 211L832 183
+M873 220L826 195
+M868 230L819 208
+M864 240L814 220
+M860 251L809 233
+M857 261L805 246
+M854 272L801 260
+M852 283L799 273
+M850 294L796 287
+"/></g>
+<g fill="#fff9e9"><path d="M610 237Q681 231 708 220Q730 207 764 210Q803 166 851 206Q879 199 895 221L1021 230Z"/>
+<path d="M1096 277L1220 264Q1233 245 1268 247Q1320 182 1387 228L1440 218V269Z"/></g>
+<path d="M680 248h258m-137 10h82m272 29h215m-624 -67h108m368 -81h148m-81 -9h151" stroke="#dfa95f" fill="none"/>
+<use href="#bird" transform="translate(745 144) rotate(-10)"/><use href="#bird" transform="translate(795 117) scale(.68)"/><use href="#bird" transform="translate(704 178) scale(.54)"/>
+<path fill="#edbf77" d="M0,632 7,627 14,624 21,624 28,623 35,619 42,621 49,620 56,615 63,614 70,611 77,614 84,606 91,604 98,605 105,605 112,603 119,597 126,595 133,598 140,593 147,594 154,590 161,588 168,587 175,583 182,582 189,582 196,580 203,577 210,577 217,579 224,575 231,574 238,569 245,570 252,570 259,567 266,564 273,559 280,562 287,561 294,557 301,553 308,555 315,548 322,547 329,546 336,543 343,541 350,544 357,541 364,537 371,536 378,534 385,534 392,530 399,532 406,527 413,524 420,527 427,525 434,524 441,518 448,519 455,516 462,513 469,515 476,508 483,506 490,509 497,505 504,507 511,501 518,497 525,495 532,496 539,498 546,491 553,493 560,489 567,486 570,489 577,481 584,476 591,471 598,462 605,457 612,447 619,441 626,435 633,434 640,424 647,420 654,410 661,410 668,400 675,396 682,390 689,381 696,377 700,371 707,366 714,364 721,359 728,359 735,355 742,345 749,343 756,337 763,337 770,329 777,329 780,322 787,326 794,333 801,333 808,337 815,337 822,340 829,343 834,341 841,337 848,337 855,328 862,328 869,324 876,314 883,312 890,304 897,301 904,300 911,293 918,292 920,288 927,297 934,303 941,310 948,316 955,323 962,325 969,332 976,338 983,349 984,349 991,346 998,352 1005,357 1012,354 1019,362 1026,362 1033,362 1040,365 1047,372 1050,370 1057,365 1064,360 1071,360 1078,355 1085,351 1092,342 1099,337 1106,332 1113,333 1120,324 1127,322 1134,316 1141,312 1148,312 1155,301 1162,303 1165,297 1172,302 1179,310 1186,314 1193,318 1200,324 1207,330 1214,333 1221,336 1225,337 1232,334 1239,332 1246,328 1253,327 1260,322 1267,316 1274,313 1281,313 1288,309 1295,304 1302,304 1309,301 1316,294 1323,291 1330,289 1337,285 1344,278 1351,277 1358,275 1365,268 1370,267 1377,268 1384,276 1391,277 1398,277 1405,285 1412,290 1419,291 1426,295 1433,298 1440,299V700H0Z"/>
+<path fill="#f9d999" d="
+M0 636l-43 43 15 -9Z
+M21 628l-64 64 15 -9Z
+M42 625l-73 73 15 -9Z
+M63 618l-26 26 15 -9Z
+M84 610l-60 60 15 -9Z
+M105 609l-58 58 15 -9Z
+M126 599l-33 33 15 -9Z
+M147 598l-56 56 15 -9Z
+M168 591l-82 82 15 -9Z
+M189 586l-57 57 15 -9Z
+M210 581l-70 70 15 -9Z
+M231 578l-59 59 15 -9Z
+M252 574l-69 69 15 -9Z
+M273 563l-55 55 15 -9Z
+M294 561l-34 34 15 -9Z
+M315 552l-42 42 15 -9Z
+M336 547l-71 71 15 -9Z
+M357 545l-66 66 15 -9Z
+M378 538l-40 40 15 -9Z
+M399 536l-56 56 15 -9Z
+M420 531l-69 69 15 -9Z
+M441 522l-18 18 15 -9Z
+M462 517l-56 56 15 -9Z
+M483 510l-54 54 15 -9Z
+M504 511l-44 44 15 -9Z
+M525 499l-73 73 15 -9Z
+M546 495l-59 59 15 -9Z
+M567 490l-77 77 15 -9Z
+M584 480l-74 74 15 -9Z
+M605 461l-74 74 15 -9Z
+M626 439l-45 45 15 -9Z
+M647 424l-83 83 15 -9Z
+M668 404l-78 78 15 -9Z
+M689 385l-39 39 15 -9Z
+M707 370l-28 28 15 -9Z
+M728 363l-54 54 15 -9Z
+M749 347l-83 83 15 -9Z
+M770 333l-60 60 15 -9Z
+M787 330l-29 29 15 -9Z
+M808 341l-48 48 15 -9Z
+M829 347l-57 57 15 -9Z
+M848 341l-46 46 15 -9Z
+M869 328l-43 43 15 -9Z
+M890 308l-36 36 15 -9Z
+M911 297l-21 21 15 -9Z
+M927 301l-23 23 15 -9Z
+M948 320l-49 49 15 -9Z
+M969 336l-78 78 15 -9Z
+M984 353l-27 27 15 -9Z
+M1005 361l-76 76 15 -9Z
+M1026 366l-71 71 15 -9Z
+M1047 376l-42 42 15 -9Z
+M1064 364l-67 67 15 -9Z
+M1085 355l-81 81 15 -9Z
+M1106 336l-69 69 15 -9Z
+M1127 326l-49 49 15 -9Z
+M1148 316l-36 36 15 -9Z
+M1165 301l-18 18 15 -9Z
+M1186 318l-31 31 15 -9Z
+M1207 334l-72 72 15 -9Z
+M1225 341l-46 46 15 -9Z
+M1246 332l-40 40 15 -9Z
+M1267 320l-77 77 15 -9Z
+M1288 313l-24 24 15 -9Z
+M1309 305l-49 49 15 -9Z
+M1330 293l-33 33 15 -9Z
+M1351 281l-76 76 15 -9Z
+M1370 271l-35 35 15 -9Z
+M1391 281l-77 77 15 -9Z
+M1412 294l-58 58 15 -9Z
+M1433 302l-74 74 15 -9Z
+"/>
+<path fill="url(#cut)" d="M0,632 7,627 14,624 21,624 28,623 35,619 42,621 49,620 56,615 63,614 70,611 77,614 84,606 91,604 98,605 105,605 112,603 119,597 126,595 133,598 140,593 147,594 154,590 161,588 168,587 175,583 182,582 189,582 196,580 203,577 210,577 217,579 224,575 231,574 238,569 245,570 252,570 259,567 266,564 273,559 280,562 287,561 294,557 301,553 308,555 315,548 322,547 329,546 336,543 343,541 350,544 357,541 364,537 371,536 378,534 385,534 392,530 399,532 406,527 413,524 420,527 427,525 434,524 441,518 448,519 455,516 462,513 469,515 476,508 483,506 490,509 497,505 504,507 511,501 518,497 525,495 532,496 539,498 546,491 553,493 560,489 567,486 570,489 577,481 584,476 591,471 598,462 605,457 612,447 619,441 626,435 633,434 640,424 647,420 654,410 661,410 668,400 675,396 682,390 689,381 696,377 700,371 707,366 714,364 721,359 728,359 735,355 742,345 749,343 756,337 763,337 770,329 777,329 780,322 787,326 794,333 801,333 808,337 815,337 822,340 829,343 834,341 841,337 848,337 855,328 862,328 869,324 876,314 883,312 890,304 897,301 904,300 911,293 918,292 920,288 927,297 934,303 941,310 948,316 955,323 962,325 969,332 976,338 983,349 984,349 991,346 998,352 1005,357 1012,354 1019,362 1026,362 1033,362 1040,365 1047,372 1050,370 1057,365 1064,360 1071,360 1078,355 1085,351 1092,342 1099,337 1106,332 1113,333 1120,324 1127,322 1134,316 1141,312 1148,312 1155,301 1162,303 1165,297 1172,302 1179,310 1186,314 1193,318 1200,324 1207,330 1214,333 1221,336 1225,337 1232,334 1239,332 1246,328 1253,327 1260,322 1267,316 1274,313 1281,313 1288,309 1295,304 1302,304 1309,301 1316,294 1323,291 1330,289 1337,285 1344,278 1351,277 1358,275 1365,268 1370,267 1377,268 1384,276 1391,277 1398,277 1405,285 1412,290 1419,291 1426,295 1433,298 1440,299V700H0Z"/>
+<path fill="#ffe8b6" d="M651 394L1080 364L945 385L1440 351V450L813 430Z"/>
+<path fill="#889581" d="M0,651 7,651 14,649 21,646 28,644 35,645 42,642 49,639 56,636 63,638 70,638 77,633 84,632 91,629 98,632 105,625 112,629 119,626 126,622 133,624 140,623 147,619 154,617 161,617 168,612 175,611 182,611 189,606 196,610 203,605 210,603 217,602 224,601 231,599 238,600 245,594 252,594 259,592 266,591 273,591 280,592 287,586 294,588 301,583 308,580 315,582 322,580 329,578 336,578 343,576 350,574 357,570 364,569 371,573 378,568 385,567 392,568 399,565 406,564 413,558 420,562 427,561 434,557 441,555 448,553 455,549 462,549 469,548 476,550 483,546 490,547 497,546 504,541 511,541 518,540 525,539 532,536 539,537 546,533 553,529 560,529 567,523 574,519 581,516 588,511 595,504 602,503 609,497 616,496 623,492 630,488 637,481 644,478 651,470 658,471 665,463 672,457 675,458 682,454 689,445 696,444 703,440 710,436 717,432 724,423 731,418 738,419 745,412 752,406 759,406 766,399 773,392 780,387 787,385 794,381 801,376 808,370 815,368 822,362 827,359 834,367 841,368 848,372 855,380 862,384 869,385 876,389 883,397 890,395 897,402 904,403 911,413 918,416 920,413 927,412 934,408 941,409 948,401 955,404 956,403 963,401 970,411 977,409 984,413 991,416 998,425 1005,423 1012,430 1019,430 1026,434 1030,436 1037,436 1044,435 1051,428 1058,429 1065,424 1072,423 1079,423 1086,418 1093,419 1100,413 1107,409 1114,410 1121,407 1128,406 1135,404 1142,396 1149,400 1156,397 1163,390 1170,388 1177,384 1180,387 1187,378 1194,374 1201,371 1208,366 1215,359 1222,353 1229,350 1236,340 1243,334 1250,333 1257,328 1264,324 1270,318 1277,317 1284,319 1291,326 1298,330 1305,329 1308,334 1315,328 1322,323 1329,320 1336,310 1343,311 1350,305 1357,302 1364,292 1371,289 1378,286 1385,281 1392,278 1399,271 1406,264 1413,264 1420,260 1427,252 1434,246 1440,245V700H0Z"/>
+<path fill="#acaf8b" d="
+M0 655l-71 71 15 -9Z
+M21 650l-80 80 15 -9Z
+M42 646l-31 31 15 -9Z
+M63 642l-73 73 15 -9Z
+M84 636l-64 64 15 -9Z
+M105 629l-76 76 15 -9Z
+M126 626l-37 37 15 -9Z
+M147 623l-73 73 15 -9Z
+M168 616l-40 40 15 -9Z
+M189 610l-52 52 15 -9Z
+M210 607l-79 79 15 -9Z
+M231 603l-77 77 15 -9Z
+M252 598l-73 73 15 -9Z
+M273 595l-52 52 15 -9Z
+M294 592l-59 59 15 -9Z
+M315 586l-49 49 15 -9Z
+M336 582l-29 29 15 -9Z
+M357 574l-53 53 15 -9Z
+M378 572l-75 75 15 -9Z
+M399 569l-49 49 15 -9Z
+M420 566l-77 77 15 -9Z
+M441 559l-66 66 15 -9Z
+M462 553l-61 61 15 -9Z
+M483 550l-21 21 15 -9Z
+M504 545l-81 81 15 -9Z
+M525 543l-59 59 15 -9Z
+M546 537l-41 41 15 -9Z
+M567 527l-80 80 15 -9Z
+M588 515l-45 45 15 -9Z
+M609 501l-63 63 15 -9Z
+M630 492l-51 51 15 -9Z
+M651 474l-61 61 15 -9Z
+M672 461l-53 53 15 -9Z
+M689 449l-53 53 15 -9Z
+M710 440l-19 19 15 -9Z
+M731 422l-42 42 15 -9Z
+M752 410l-28 28 15 -9Z
+M773 396l-48 48 15 -9Z
+M794 385l-70 70 15 -9Z
+M815 372l-80 80 15 -9Z
+M834 371l-48 48 15 -9Z
+M855 384l-78 78 15 -9Z
+M876 393l-80 80 15 -9Z
+M897 406l-75 75 15 -9Z
+M918 420l-20 20 15 -9Z
+M934 412l-29 29 15 -9Z
+M955 408l-55 55 15 -9Z
+M970 415l-46 46 15 -9Z
+M991 420l-69 69 15 -9Z
+M1012 434l-49 49 15 -9Z
+M1030 440l-57 57 15 -9Z
+M1051 432l-65 65 15 -9Z
+M1072 427l-78 78 15 -9Z
+M1093 423l-62 62 15 -9Z
+M1114 414l-72 72 15 -9Z
+M1135 408l-60 60 15 -9Z
+M1156 401l-63 63 15 -9Z
+M1177 388l-76 76 15 -9Z
+M1194 378l-52 52 15 -9Z
+M1215 363l-57 57 15 -9Z
+M1236 344l-50 50 15 -9Z
+M1257 332l-47 47 15 -9Z
+M1277 321l-33 33 15 -9Z
+M1298 334l-42 42 15 -9Z
+M1315 332l-58 58 15 -9Z
+M1336 314l-33 33 15 -9Z
+M1357 306l-41 41 15 -9Z
+M1378 290l-42 42 15 -9Z
+M1399 275l-45 45 15 -9Z
+M1420 264l-79 79 15 -9Z
+"/>
+<path fill="url(#cut)" d="M0,651 7,651 14,649 21,646 28,644 35,645 42,642 49,639 56,636 63,638 70,638 77,633 84,632 91,629 98,632 105,625 112,629 119,626 126,622 133,624 140,623 147,619 154,617 161,617 168,612 175,611 182,611 189,606 196,610 203,605 210,603 217,602 224,601 231,599 238,600 245,594 252,594 259,592 266,591 273,591 280,592 287,586 294,588 301,583 308,580 315,582 322,580 329,578 336,578 343,576 350,574 357,570 364,569 371,573 378,568 385,567 392,568 399,565 406,564 413,558 420,562 427,561 434,557 441,555 448,553 455,549 462,549 469,548 476,550 483,546 490,547 497,546 504,541 511,541 518,540 525,539 532,536 539,537 546,533 553,529 560,529 567,523 574,519 581,516 588,511 595,504 602,503 609,497 616,496 623,492 630,488 637,481 644,478 651,470 658,471 665,463 672,457 675,458 682,454 689,445 696,444 703,440 710,436 717,432 724,423 731,418 738,419 745,412 752,406 759,406 766,399 773,392 780,387 787,385 794,381 801,376 808,370 815,368 822,362 827,359 834,367 841,368 848,372 855,380 862,384 869,385 876,389 883,397 890,395 897,402 904,403 911,413 918,416 920,413 927,412 934,408 941,409 948,401 955,404 956,403 963,401 970,411 977,409 984,413 991,416 998,425 1005,423 1012,430 1019,430 1026,434 1030,436 1037,436 1044,435 1051,428 1058,429 1065,424 1072,423 1079,423 1086,418 1093,419 1100,413 1107,409 1114,410 1121,407 1128,406 1135,404 1142,396 1149,400 1156,397 1163,390 1170,388 1177,384 1180,387 1187,378 1194,374 1201,371 1208,366 1215,359 1222,353 1229,350 1236,340 1243,334 1250,333 1257,328 1264,324 1270,318 1277,317 1284,319 1291,326 1298,330 1305,329 1308,334 1315,328 1322,323 1329,320 1336,310 1343,311 1350,305 1357,302 1364,292 1371,289 1378,286 1385,281 1392,278 1399,271 1406,264 1413,264 1420,260 1427,252 1434,246 1440,245V700H0Z"/>
+<path fill="#fce5b7" d="M675 472L1170 427L1020 447L1440 402V498L842 489Z"/>
+<path fill="#365956" d="M0,679 7,681 14,678 21,679 28,676 35,674 42,671 49,668 56,673 63,666 70,666 77,664 84,663 91,661 98,661 105,657 112,661 119,659 126,654 133,654 140,651 147,650 154,652 161,649 168,651 175,645 182,648 189,648 196,646 203,642 210,638 217,642 224,635 231,638 238,635 245,634 252,633 259,632 266,629 273,627 280,625 287,625 294,628 301,624 308,619 315,624 322,617 329,619 336,617 343,613 350,616 357,615 364,614 371,608 378,607 385,606 392,610 399,607 406,603 413,600 420,600 427,597 434,600 441,601 448,596 455,596 462,595 469,595 476,592 483,588 490,592 497,588 504,586 511,585 518,583 525,581 532,584 539,580 541,579 548,575 555,574 562,571 569,564 576,565 583,563 590,555 597,559 604,551 611,552 618,545 625,543 632,543 639,535 646,533 653,530 660,527 667,527 670,522 677,517 684,511 691,508 698,503 705,499 712,492 719,486 726,479 733,472 740,467 747,462 754,460 761,451 768,449 775,444 782,435 789,427 790,431 797,425 804,425 811,427 818,425 825,423 828,421 835,427 842,432 849,432 856,438 863,440 870,449 877,450 884,459 891,459 898,465 905,474 907,470 914,471 921,473 928,475 935,482 942,480 949,484 956,486 963,489 970,489 977,489 984,491 991,490 998,495 1005,499 1010,497 1017,498 1024,493 1031,490 1038,489 1045,487 1052,484 1059,481 1066,476 1073,477 1080,471 1087,472 1094,471 1101,466 1108,465 1115,461 1122,457 1129,454 1136,453 1143,454 1150,453 1157,450 1164,446 1170,444 1177,437 1184,439 1191,435 1198,432 1205,425 1212,424 1219,416 1226,419 1233,415 1240,407 1247,405 1250,405 1257,407 1264,406 1271,406 1278,406 1285,410 1292,410 1299,413 1306,415 1310,413 1317,406 1324,405 1331,401 1338,398 1345,393 1352,389 1359,388 1366,379 1373,382 1380,373 1387,370 1394,367 1401,365 1408,359 1415,355 1422,354 1429,348 1436,347 1440,342V700H0Z"/>
+<path fill="#57726a" d="
+M0 683l-22 22 15 -9Z
+M21 683l-76 76 15 -9Z
+M42 675l-29 29 15 -9Z
+M63 670l-58 58 15 -9Z
+M84 667l-50 50 15 -9Z
+M105 661l-59 59 15 -9Z
+M126 658l-32 32 15 -9Z
+M147 654l-69 69 15 -9Z
+M168 655l-83 83 15 -9Z
+M189 652l-18 18 15 -9Z
+M210 642l-77 77 15 -9Z
+M231 642l-70 70 15 -9Z
+M252 637l-24 24 15 -9Z
+M273 631l-42 42 15 -9Z
+M294 632l-64 64 15 -9Z
+M315 628l-81 81 15 -9Z
+M336 621l-74 74 15 -9Z
+M357 619l-24 24 15 -9Z
+M378 611l-44 44 15 -9Z
+M399 611l-52 52 15 -9Z
+M420 604l-34 34 15 -9Z
+M441 605l-54 54 15 -9Z
+M462 599l-74 74 15 -9Z
+M483 592l-80 80 15 -9Z
+M504 590l-33 33 15 -9Z
+M525 585l-21 21 15 -9Z
+M541 583l-48 48 15 -9Z
+M562 575l-38 38 15 -9Z
+M583 567l-57 57 15 -9Z
+M604 555l-19 19 15 -9Z
+M625 547l-70 70 15 -9Z
+M646 537l-29 29 15 -9Z
+M667 531l-46 46 15 -9Z
+M684 515l-32 32 15 -9Z
+M705 503l-77 77 15 -9Z
+M726 483l-33 33 15 -9Z
+M747 466l-37 37 15 -9Z
+M768 453l-81 81 15 -9Z
+M789 431l-55 55 15 -9Z
+M804 429l-83 83 15 -9Z
+M825 427l-52 52 15 -9Z
+M842 436l-71 71 15 -9Z
+M863 444l-79 79 15 -9Z
+M884 463l-78 78 15 -9Z
+M905 478l-49 49 15 -9Z
+M921 477l-76 76 15 -9Z
+M942 484l-36 36 15 -9Z
+M963 493l-67 67 15 -9Z
+M984 495l-42 42 15 -9Z
+M1005 503l-83 83 15 -9Z
+M1024 497l-35 35 15 -9Z
+M1045 491l-26 26 15 -9Z
+M1066 480l-53 53 15 -9Z
+M1087 476l-71 71 15 -9Z
+M1108 469l-61 61 15 -9Z
+M1129 458l-82 82 15 -9Z
+M1150 457l-52 52 15 -9Z
+M1170 448l-18 18 15 -9Z
+M1191 439l-54 54 15 -9Z
+M1212 428l-56 56 15 -9Z
+M1233 419l-80 80 15 -9Z
+M1250 409l-37 37 15 -9Z
+M1271 410l-75 75 15 -9Z
+M1292 414l-79 79 15 -9Z
+M1310 417l-62 62 15 -9Z
+M1331 405l-60 60 15 -9Z
+M1352 393l-66 66 15 -9Z
+M1373 386l-76 76 15 -9Z
+M1394 371l-59 59 15 -9Z
+M1415 359l-42 42 15 -9Z
+M1436 351l-48 48 15 -9Z
+"/>
+<path fill="url(#cut)" d="M0,679 7,681 14,678 21,679 28,676 35,674 42,671 49,668 56,673 63,666 70,666 77,664 84,663 91,661 98,661 105,657 112,661 119,659 126,654 133,654 140,651 147,650 154,652 161,649 168,651 175,645 182,648 189,648 196,646 203,642 210,638 217,642 224,635 231,638 238,635 245,634 252,633 259,632 266,629 273,627 280,625 287,625 294,628 301,624 308,619 315,624 322,617 329,619 336,617 343,613 350,616 357,615 364,614 371,608 378,607 385,606 392,610 399,607 406,603 413,600 420,600 427,597 434,600 441,601 448,596 455,596 462,595 469,595 476,592 483,588 490,592 497,588 504,586 511,585 518,583 525,581 532,584 539,580 541,579 548,575 555,574 562,571 569,564 576,565 583,563 590,555 597,559 604,551 611,552 618,545 625,543 632,543 639,535 646,533 653,530 660,527 667,527 670,522 677,517 684,511 691,508 698,503 705,499 712,492 719,486 726,479 733,472 740,467 747,462 754,460 761,451 768,449 775,444 782,435 789,427 790,431 797,425 804,425 811,427 818,425 825,423 828,421 835,427 842,432 849,432 856,438 863,440 870,449 877,450 884,459 891,459 898,465 905,474 907,470 914,471 921,473 928,475 935,482 942,480 949,484 956,486 963,489 970,489 977,489 984,491 991,490 998,495 1005,499 1010,497 1017,498 1024,493 1031,490 1038,489 1045,487 1052,484 1059,481 1066,476 1073,477 1080,471 1087,472 1094,471 1101,466 1108,465 1115,461 1122,457 1129,454 1136,453 1143,454 1150,453 1157,450 1164,446 1170,444 1177,437 1184,439 1191,435 1198,432 1205,425 1212,424 1219,416 1226,419 1233,415 1240,407 1247,405 1250,405 1257,407 1264,406 1271,406 1278,406 1285,410 1292,410 1299,413 1306,415 1310,413 1317,406 1324,405 1331,401 1338,398 1345,393 1352,389 1359,388 1366,379 1373,382 1380,373 1387,370 1394,367 1401,365 1408,359 1415,355 1422,354 1429,348 1436,347 1440,342V700H0Z"/>
+<path fill="#f5d190" d="M0 647Q700 551 1440 468V700H0Z"/>
+<circle cx="801" cy="559" r="27" fill="#294b46"/>
+<circle cx="815" cy="557" r="21" fill="#294b46"/>
+<circle cx="829" cy="556" r="16" fill="#294b46"/>
+<circle cx="843" cy="554" r="22" fill="#294b46"/>
+<circle cx="857" cy="552" r="10" fill="#294b46"/>
+<circle cx="871" cy="550" r="19" fill="#294b46"/>
+<circle cx="885" cy="548" r="24" fill="#294b46"/>
+<circle cx="899" cy="546" r="21" fill="#294b46"/>
+<circle cx="913" cy="544" r="21" fill="#294b46"/>
+<circle cx="927" cy="542" r="29" fill="#294b46"/>
+<circle cx="941" cy="541" r="13" fill="#294b46"/>
+<circle cx="955" cy="539" r="24" fill="#294b46"/>
+<circle cx="969" cy="537" r="10" fill="#294b46"/>
+<circle cx="983" cy="535" r="13" fill="#294b46"/>
+<circle cx="997" cy="533" r="25" fill="#294b46"/>
+<circle cx="1011" cy="531" r="27" fill="#294b46"/>
+<circle cx="1025" cy="529" r="19" fill="#294b46"/>
+<circle cx="1039" cy="527" r="12" fill="#294b46"/>
+<circle cx="1053" cy="526" r="23" fill="#294b46"/>
+<circle cx="1067" cy="524" r="12" fill="#294b46"/>
+<circle cx="1081" cy="522" r="25" fill="#294b46"/>
+<circle cx="1095" cy="520" r="23" fill="#294b46"/>
+<circle cx="1109" cy="518" r="9" fill="#294b46"/>
+<circle cx="1123" cy="516" r="13" fill="#294b46"/>
+<circle cx="1137" cy="514" r="22" fill="#294b46"/>
+<circle cx="1151" cy="512" r="29" fill="#294b46"/>
+<circle cx="1165" cy="511" r="13" fill="#294b46"/>
+<circle cx="1179" cy="509" r="11" fill="#294b46"/>
+<circle cx="1193" cy="507" r="24" fill="#294b46"/>
+<circle cx="1207" cy="505" r="17" fill="#294b46"/>
+<circle cx="1221" cy="503" r="19" fill="#294b46"/>
+<circle cx="1235" cy="501" r="28" fill="#294b46"/>
+<circle cx="1249" cy="499" r="21" fill="#294b46"/>
+<circle cx="1263" cy="497" r="29" fill="#294b46"/>
+<circle cx="1277" cy="496" r="11" fill="#294b46"/>
+<circle cx="1291" cy="494" r="19" fill="#294b46"/>
+<circle cx="1305" cy="492" r="26" fill="#294b46"/>
+<circle cx="1319" cy="490" r="21" fill="#294b46"/>
+<circle cx="1333" cy="488" r="19" fill="#294b46"/>
+<circle cx="1347" cy="486" r="29" fill="#294b46"/>
+<circle cx="1361" cy="484" r="24" fill="#294b46"/>
+<circle cx="1375" cy="482" r="26" fill="#294b46"/>
+<circle cx="1389" cy="481" r="10" fill="#294b46"/>
+<circle cx="1403" cy="479" r="28" fill="#294b46"/>
+<circle cx="1417" cy="477" r="11" fill="#294b46"/>
+<circle cx="1431" cy="475" r="16" fill="#294b46"/>
+<use href="#house" transform="translate(823 528) scale(1.2)"/>
+<use href="#house" transform="translate(898 518) scale(1.2)"/>
+<use href="#house" transform="translate(978 508) scale(0.9)"/>
+<use href="#house" transform="translate(1034 500) scale(0.8)"/>
+<use href="#house" transform="translate(1161 483) scale(1.2)"/>
+<use href="#house" transform="translate(1200 478) scale(0.7)"/>
+<use href="#house" transform="translate(1300 465) scale(1.0)"/>
+<use href="#house" transform="translate(1351 458) scale(0.7)"/>
+<path fill="#df9e3a" d="M0 651Q690 574 1440 490V700H0Z"/>
+<path fill="#f8ca62" d="M0 610Q185 626 385 616L1110 530L750 650L0 710ZM803 700L1440 530V700Z"/>
+<path fill="#866734" d="M0 659L970 550L0 685ZM0 699L1030 545L335 700ZM450 700L1050 548L530 700ZM1150 700L1440 570V599L1210 700Z"/>
+<path fill="#fff1c7" d="M883 546Q1420 494 1270 552Q1182 584 844 630Q665 659 1105 700H638Q484 645 838 599Q1595 491 883 546"/>
+<path fill="#b3864c" d="M1050 700Q664 655 861 627Q724 652 1140 700Z"/>
+<use href="#van" transform="translate(983 501) rotate(-8) scale(1.12)"/>
+<g fill="none" stroke="#353c34"><path stroke-width="6" d="M1302 561V353M1278 374h50M1284 389h37"/><path stroke-width="3" d="M1202 531V424M1188 436h29"/>
+<path d="M1440 335Q1345 379 1284 369Q1253 429 1192 433L1122 474M1440 353Q1345 384 1318 369Q1266 442 1213 433L1122 478"/></g>
+<use href="#tree" transform="translate(1380 574) scale(2.25)"/>
+<use href="#tree" transform="translate(1430 583) scale(1.6)"/>
+<use href="#tree" transform="translate(1330 583) scale(1.3)"/>
+<use href="#tree" transform="translate(765 570) scale(0.85)"/>
+<use href="#tree" transform="translate(731 573) scale(0.64)"/>
+<circle cx="0" cy="655" r="38" fill="#213f3c"/>
+<circle cx="12" cy="656" r="21" fill="#213f3c"/>
+<circle cx="24" cy="658" r="32" fill="#213f3c"/>
+<circle cx="36" cy="660" r="23" fill="#213f3c"/>
+<circle cx="48" cy="662" r="27" fill="#213f3c"/>
+<circle cx="60" cy="664" r="18" fill="#213f3c"/>
+<circle cx="72" cy="665" r="19" fill="#213f3c"/>
+<circle cx="84" cy="667" r="28" fill="#213f3c"/>
+<circle cx="96" cy="669" r="19" fill="#213f3c"/>
+<circle cx="108" cy="671" r="27" fill="#213f3c"/>
+<circle cx="120" cy="673" r="29" fill="#213f3c"/>
+<circle cx="132" cy="674" r="29" fill="#213f3c"/>
+<circle cx="144" cy="676" r="31" fill="#213f3c"/>
+<circle cx="156" cy="678" r="22" fill="#213f3c"/>
+<circle cx="168" cy="680" r="25" fill="#213f3c"/>
+<circle cx="180" cy="682" r="34" fill="#213f3c"/>
+<circle cx="192" cy="683" r="31" fill="#213f3c"/>
+<circle cx="204" cy="685" r="36" fill="#213f3c"/>
+<circle cx="216" cy="687" r="39" fill="#213f3c"/>
+<circle cx="228" cy="689" r="23" fill="#213f3c"/>
+<circle cx="240" cy="691" r="23" fill="#213f3c"/>
+<circle cx="252" cy="692" r="23" fill="#213f3c"/>
+<circle cx="264" cy="694" r="20" fill="#213f3c"/>
+<circle cx="276" cy="696" r="37" fill="#213f3c"/>
+<circle cx="288" cy="698" r="30" fill="#213f3c"/>
+<circle cx="300" cy="700" r="37" fill="#213f3c"/>
+<circle cx="312" cy="701" r="39" fill="#213f3c"/>
+<circle cx="324" cy="703" r="25" fill="#213f3c"/>
+<circle cx="336" cy="705" r="33" fill="#213f3c"/>
+<circle cx="348" cy="707" r="36" fill="#213f3c"/>
+<circle cx="360" cy="709" r="22" fill="#213f3c"/>
+<circle cx="372" cy="710" r="25" fill="#213f3c"/>
+<circle cx="384" cy="712" r="32" fill="#213f3c"/>
+<circle cx="396" cy="714" r="38" fill="#213f3c"/>
+<circle cx="408" cy="716" r="26" fill="#213f3c"/>
+<circle cx="420" cy="718" r="32" fill="#213f3c"/>
+<circle cx="432" cy="719" r="26" fill="#213f3c"/>
+<circle cx="444" cy="721" r="39" fill="#213f3c"/>
+<circle cx="456" cy="723" r="18" fill="#213f3c"/>
+<circle cx="468" cy="725" r="32" fill="#213f3c"/>
+<circle cx="480" cy="727" r="27" fill="#213f3c"/>
+<circle cx="492" cy="728" r="39" fill="#213f3c"/>
+<circle cx="504" cy="730" r="35" fill="#213f3c"/>
+<circle cx="516" cy="732" r="23" fill="#213f3c"/>
+<circle cx="1180" cy="735" r="20" fill="#213f3c"/>
+<circle cx="1192" cy="728" r="32" fill="#213f3c"/>
+<circle cx="1204" cy="721" r="29" fill="#213f3c"/>
+<circle cx="1216" cy="714" r="36" fill="#213f3c"/>
+<circle cx="1228" cy="707" r="27" fill="#213f3c"/>
+<circle cx="1240" cy="700" r="38" fill="#213f3c"/>
+<circle cx="1252" cy="693" r="31" fill="#213f3c"/>
+<circle cx="1264" cy="686" r="26" fill="#213f3c"/>
+<circle cx="1276" cy="679" r="32" fill="#213f3c"/>
+<circle cx="1288" cy="672" r="27" fill="#213f3c"/>
+<circle cx="1300" cy="665" r="24" fill="#213f3c"/>
+<circle cx="1312" cy="658" r="30" fill="#213f3c"/>
+<circle cx="1324" cy="651" r="33" fill="#213f3c"/>
+<circle cx="1336" cy="644" r="21" fill="#213f3c"/>
+<circle cx="1348" cy="637" r="25" fill="#213f3c"/>
+<circle cx="1360" cy="630" r="30" fill="#213f3c"/>
+<circle cx="1372" cy="623" r="36" fill="#213f3c"/>
+<circle cx="1384" cy="616" r="29" fill="#213f3c"/>
+<circle cx="1396" cy="609" r="36" fill="#213f3c"/>
+<circle cx="1408" cy="602" r="27" fill="#213f3c"/>
+<circle cx="1420" cy="595" r="27" fill="#213f3c"/>
+<circle cx="1432" cy="588" r="18" fill="#213f3c"/>
+<circle cx="1444" cy="581" r="39" fill="#213f3c"/>
+<circle cx="1456" cy="574" r="30" fill="#213f3c"/>
+<path fill="url(#grain)" d="M0 0H1440V700H0Z"/></svg></div>
+<div class="wrap">
+<div class="eyebrow">高雄岡山 生鮮・冷凍鴨肉批發</div>
+<h1>當夜現宰<span>，</span><br>晨曦直送<span>。</span></h1>
+<div class="lead">高雄在地生鮮土番鴨批發</div>
+<p>供應燒臘店、餐廳與各地餐飲業者<br>生鮮凌晨配送｜冷凍全台配送</p>
+<div class="actions">
+<a class="call" href="tel:+886936841497"><svg class="icon" viewBox="0 0 24 24"><use href="#phone"/></svg>電話洽詢 <b>0936-841-497</b></a>
+<button class="line"><svg class="icon" viewBox="0 0 24 24"><use href="#chat"/></svg>LINE 聯絡</button>
+</div></div></section>
+<div class="band"><div class="wrap"><span>高雄梓官家禽批發市場 第十線</span><span>生鮮配送｜高雄、鄰近縣市及各地區皆可洽詢配送</span><span>冷凍配送｜全台各縣市皆可配送</span></div></div>
+<section class="wrap block" id="products">
+<h2><small>壹</small>鴨肉批發品項</h2>
+<div class="two"><div><h3>生鮮土番鴨</h3>當夜現宰、凌晨直送。全鴨與各類鴨部位皆可配合。</div>
+<div><h3>冷凍鴨商品</h3>全鴨、各類鴨部位及各式冷凍品項，全台各縣市皆可配送。</div></div>
+<div class="guide">
+<svg class="diagram whole" viewBox="0 0 320 258" role="group" aria-label="鴨肉部位圖，選取部位查看說明">
+<defs>
+<pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse"><path stroke="#492e20" stroke-width=".55" d="M0 4L4 0"/></pattern>
+<path id="cutProfile" d="M14 69Q33 65 45 55C54 33 91 35 98 56C104 76 91 99 122 108C159 116 207 110 242 119L295 100L274 121L285 119Q262 144 239 154Q227 170 211 179L205 199L190 201L182 192C129 211 54 190 56 144C57 117 83 97 70 80Q61 75 49 74Q31 80 15 75Q11 74 14 69Z"/>
+<clipPath id="profile"><use href="#cutProfile"/></clipPath>
+</defs>
+<g stroke="#42291d" stroke-width="1.3" stroke-linejoin="round" fill="#eed6ac">
+<g data-part="5">
+<path d="M155 230L133 236L147 237L137 241L161 239L164 234Z M194 237L169 244L183 245L175 249L201 246L203 240Z"/>
+</g><g><path data-part="2" fill="#eed6ac" d="M164 187L173 209L155 230L164 234L182 211L180 188Z M190 193L204 218L194 237L203 240L213 217L203 191Z"/>
+</g><use href="#cutProfile"/><g clip-path="url(#profile)" stroke="none"><path data-part="5" d="M0 0H116V108Q83 131 40 105H0Z"/>
+</g>
+<g clip-path="url(#profile)" stroke="none">
+<path data-part="1" d="M40 105Q83 131 116 108L166 142Q137 166 145 207H40Z"/>
+<path data-part="4" d="M116 108L165 144L228 140L244 114L244 85L123 92Z"/>
+<path data-part="2" d="M145 207Q137 166 166 142L235 149L219 207Z"/>
+<g pointer-events="none">
+<path fill="url(#etch)" opacity=".65" d="M37 59Q77 25 94 70L105 36H40ZM43 75Q96 60 76 118L62 130V83ZM53 135Q71 199 187 186L200 208H44ZM196 199L209 169L285 126L242 174L206 211ZM114 107Q167 130 254 121L244 111Z"/>
+<path fill="none" stroke="#42291d" stroke-dasharray="3 3" d="M40 105Q83 131 116 108L166 142Q137 166 145 207M244 112L237 134M184 195L210 190"/>
+</g></g>
+<g pointer-events="none" fill="none">
+<use href="#cutProfile" class="contour"/>
+<path d="M45 55Q42 68 49 74M14 73Q32 73 46 66M30 65l6 -1M62 56q7 -4 13 0M84 76Q93 98 81 109M68 142Q67 159 85 170M217 144L275 114M236 148L268 130M203 216l8 -2M172 208l8 -3"/>
+<circle cx="68" cy="58" r="2" fill="#42291d"/>
+</g>
+<path data-part="3" d="M106 131C117 108 161 118 188 126Q213 132 259 129Q230 152 185 162C139 172 96 156 106 131Z"/>
+<g pointer-events="none">
+<path fill="url(#etch)" stroke="none" d="M106 136Q134 174 242 136Q132 195 106 136"/>
+<path fill="none" stroke-width=".9" d="M117 130Q137 114 182 135Q208 141 246 133M119 140Q131 154 156 148L175 143L165 150L202 141L186 150L224 141M153 129q5 7 12 6m-23 -2q5 7 12 6m-23 -2q5 7 12 6"/>
+</g></g>
+<g fill="#42291d" font-size="16" font-weight="bold" style="font-family:var(--song)">
+<g data-label="5"><rect fill="transparent" x="6" y="0" width="126" height="52"/><text x="12" y="19">內臟及其他部位</text><path d="M12 26H113L87 89"/></g>
+<g data-label="3"><rect fill="transparent" x="132" y="33" width="52" height="52"/><text x="142" y="65">鴨翅</text><path d="M142 72H175L137 137"/></g>
+<g data-label="4"><rect fill="transparent" x="220" y="13" width="52" height="52"/><text x="230" y="45">鴨架</text><path d="M264 52H229L205 121"/></g>
+<g data-label="1"><rect fill="transparent" x="4" y="185" width="52" height="52"/><text x="14" y="217">鴨胸</text><path d="M14 194H53L91 161"/></g>
+<g data-label="2"><rect fill="transparent" x="257" y="177" width="52" height="52"/><text x="267" y="209">鴨腿</text><path d="M300 187H257L187 176"/></g>
+</g>
+</svg>
+<div><div class="choices">
+<button aria-pressed="true">全鴨</button><button aria-pressed="false">鴨胸</button><button aria-pressed="false">鴨腿</button><button aria-pressed="false">鴨翅</button><button aria-pressed="false">鴨架</button><button aria-pressed="false">內臟及其他部位</button>
+</div><div id="info" aria-live="polite"><h3>全鴨</h3><p>常用於燒鴨、烤鴨或整鴨燉湯。</p><div>生鮮土番鴨當夜現宰、凌晨直送。冷凍全鴨全台各縣市皆可配送。</div></div></div></div>
+<div class="filters"><strong>依店型看選料建議</strong>
+<button aria-pressed="false">燒臘／烤鴨店</button><button aria-pressed="false">薑母鴨／火鍋</button><button aria-pressed="false">滷味／夜市攤商</button><button aria-pressed="false">食品加工／飼料廠</button></div>
+<p id="suggest" aria-live="polite">鴨肉部位批發與其他品項，請來電或加 LINE 0936-841-497 洽陳先生。</p>
 </section>
-
-<!-- ===== Night-to-dawn timeline ===== -->
-<section class="dawn-flow" id="fresh-flow" aria-labelledby="flow-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-kicker">FROM NIGHT TO DAWN</span>
-      <h2 id="flow-title">當夜現宰，晨曦直送</h2>
-      <p>從深夜到清晨，生鮮土番鴨一路新鮮送到店。</p>
-    </div>
-    <ol class="flow">
-      <div class="flow-track" aria-hidden="true"><span></span></div>
-      <li class="flow-step" style="--i:0">
-        <div class="flow-ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#EBC570" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M38 29.5A15 15 0 1 1 18.5 10a12 12 0 0 0 19.5 19.5z" fill="#EBC570" fill-opacity=".18"/><path d="M34 8v6M31 11h6" stroke="#F39B21"/><circle cx="40" cy="19" r="1.4" fill="#F39B21" stroke="none"/></svg></div>
-        <div><span class="flow-time">深夜</span><h3>深夜現宰</h3><p>生鮮土番鴨於當夜屠宰，不放隔夜，保留鮮度與口感。</p></div>
-      </li>
-      <li class="flow-step" style="--i:1">
-        <div class="flow-ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#EBC570" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="25" r="14"/><path d="M24 17v8l5 3"/><path d="M19 7h10"/></svg></div>
-        <div><span class="flow-time">凌晨</span><h3>凌晨配送</h3><p>屠宰後於凌晨出發配送，配合餐廳與攤商一早備料的節奏。</p></div>
-      </li>
-      <li class="flow-step" style="--i:2">
-        <div class="flow-ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#FFD98A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 34a11 11 0 0 1 22 0" fill="#F39B21" fill-opacity=".55"/><path d="M8 34h32M24 12v5M12 18l3.5 3.5M36 18l-3.5 3.5M7 27h5M36 27h5"/></svg></div>
-        <div><span class="flow-time">晨曦</span><h3>晨曦直送到店</h3><p>生鮮當夜現宰、凌晨直送；高雄、鄰近縣市及各地區皆可洽詢配送。</p></div>
-      </li>
-    </ol>
-  </div>
+<section id="delivery" class="block"><div class="wrap">
+<h2><small>貳</small>配送與訂貨</h2>
+<div class="two"><div><h3>生鮮配送</h3>高雄、鄰近縣市及各地區皆可洽詢配送。<br>當夜現宰、凌晨直送，實際配送方式與時段請洽陳先生。</div>
+<div><h3>冷凍配送</h3>全台各縣市皆可配送。<br>冷凍鴨肉批發的配送方式與運費，請洽陳先生。</div></div>
+<p id="order"><strong>訂貨方式　</strong>來電或加 LINE 0936-841-497 洽陳先生。請告知店名、品項、數量、送達地址及希望開始送貨的日期。</p>
+</div></section>
+<section id="story"><h2>當城市還在熟睡，我們已經開始為您準備。</h2>
+<div class="stage" style="--start:#192c43;--sky:#304e69;--end:#20374b"><svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<pattern id="windows" width="14" height="44" patternUnits="userSpaceOnUse"><path fill="#ffda89" d="M1 0h11v44H1z"/></pattern>
+<pattern id="tiles" width="7" height="7" patternUnits="userSpaceOnUse"><path stroke="#ffd18c" opacity=".35" d="M1 0V7"/></pattern>
+<g id="ridge"><path opacity=".55" d="M0 100L83 79L177 116L286 58L315 81L359 89L434 132L520 93L642 136L721 100L785 115L926 48L1005 99L1034 91L1200 134V210H0Z"/>
+<path d="M0 141L175 115L261 151L392 105L545 160L634 131L738 147L917 97L994 128L1079 98L1200 147V211H0Z"/></g>
+<g id="palm"><path d="M0 0Q4 -45 0 -87L4 -87Q10 -35 6 0M2 -84Q-21 -94 -32 -68Q-14 -79 2 -81Q-15 -75 -13 -54Q-5 -73 3 -81Q21 -75 25 -58Q29 -79 5 -85Q22 -90 36 -79Q23 -99 4 -89Q0 -103 -21 -102Q-4 -95 2 -84"/></g>
+<g id="shop"><path fill="#3d3029" d="M-126 0H126V89H-126Z"/><path fill="url(#windows)" d="M-117 30H117V77H-117Z"/>
+<path fill="#182831" d="M-150 0Q-111 -7 -98 -33H98Q111 -7 150 0V5H-150Z"/>
+<path fill="url(#tiles)" d="M-147 0Q-111 -7 -98 -33H98Q111 -7 147 0Z"/>
+<path stroke="#c2844b" stroke-width="3" d="M-151 4H151M-104 -33H104"/>
+<path fill="#ac3823" d="M-83 7H83V37H-83Z"/>
+<path stroke="#482e24" stroke-width="6" d="M-70 32V89M70 32V89"/></g>
+</defs><path fill="#fff1bc" d="M470 15A28 28 0 1 0 503 50A32 32 0 0 1 470 15"/><circle cx="47" cy="55" r="1.4" fill="#ffedbe"/><circle cx="94" cy="92" r="1.8" fill="#ffedbe"/><circle cx="141" cy="52" r="1.0" fill="#ffedbe"/><circle cx="188" cy="89" r="1.4" fill="#ffedbe"/><circle cx="235" cy="49" r="1.8" fill="#ffedbe"/><circle cx="282" cy="86" r="1.0" fill="#ffedbe"/><circle cx="329" cy="46" r="1.4" fill="#ffedbe"/><circle cx="376" cy="83" r="1.8" fill="#ffedbe"/><circle cx="423" cy="43" r="1.0" fill="#ffedbe"/><circle cx="470" cy="80" r="1.4" fill="#ffedbe"/><circle cx="517" cy="40" r="1.8" fill="#ffedbe"/><circle cx="564" cy="77" r="1.0" fill="#ffedbe"/><circle cx="611" cy="37" r="1.4" fill="#ffedbe"/><circle cx="658" cy="74" r="1.8" fill="#ffedbe"/><circle cx="705" cy="34" r="1.0" fill="#ffedbe"/><circle cx="752" cy="71" r="1.4" fill="#ffedbe"/><circle cx="799" cy="31" r="1.8" fill="#ffedbe"/><circle cx="846" cy="68" r="1.0" fill="#ffedbe"/><circle cx="893" cy="28" r="1.4" fill="#ffedbe"/><circle cx="940" cy="65" r="1.8" fill="#ffedbe"/><circle cx="987" cy="25" r="1.0" fill="#ffedbe"/><circle cx="1034" cy="62" r="1.4" fill="#ffedbe"/><circle cx="1081" cy="22" r="1.8" fill="#ffedbe"/><circle cx="1128" cy="59" r="1.0" fill="#ffedbe"/><circle cx="1175" cy="19" r="1.4" fill="#ffedbe"/><use href="#ridge" fill="#132838"/><path fill="#20374b" d="M0 181L1200 146V240H0Z"/><use href="#palm" fill="#132838" transform="translate(95 180) scale(0.99)"/><use href="#palm" fill="#132838" transform="translate(129 180) scale(0.905)"/><use href="#palm" fill="#132838" transform="translate(381 180) scale(0.905)"/><use href="#palm" fill="#132838" transform="translate(413 180) scale(0.65)"/><use href="#palm" fill="#132838" transform="translate(785 180) scale(0.735)"/><use href="#palm" fill="#132838" transform="translate(810 180) scale(1.0750000000000002)"/><use href="#palm" fill="#132838" transform="translate(1055 180) scale(1.0750000000000002)"/><g transform="translate(613 106)"><use href="#shop"/><text text-anchor="middle" font-size="22" font-weight="bold" fill="#fff6d7" y="30">家禽批發市場</text><path fill="#192833" d="M-37 37H37V89H-37Z"/><path stroke="#f6b962" stroke-width="3" d="M-29 44H29M-21 51H21"/><path fill="#ae6638" d="M-105 72H-65V88H-105ZM-96 54H-56V70H-96ZM64 72H104V88H64Z"/></g><path fill="#293943" d="M0 194H1200V223H0Z"/><path stroke="#efd9ad" stroke-width="2" stroke-dasharray="34 19" d="M0 215H1200"/></svg><div class="wrap"><h3>深夜現宰</h3><p>生鮮土番鴨於當夜屠宰，不放隔夜，保留鮮度與口感。</p></div></div>
+<div class="stage" style="--start:#20374b;--sky:#81abc0;--end:#324e57"><svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path stroke="#fff2cd" stroke-width="3" opacity=".65" d="M32 78H273M308 70H460M404 85H548M678 56H835M794 67H1175M879 75H1010"/><use href="#ridge" fill="#365867"/><path fill="#324e57" d="M0 181L1200 146V240H0Z"/><use href="#palm" fill="#365867" transform="translate(95 180) scale(0.99)"/><use href="#palm" fill="#365867" transform="translate(129 180) scale(0.905)"/><use href="#palm" fill="#365867" transform="translate(381 180) scale(0.905)"/><use href="#palm" fill="#365867" transform="translate(413 180) scale(0.65)"/><use href="#palm" fill="#365867" transform="translate(785 180) scale(0.735)"/><use href="#palm" fill="#365867" transform="translate(810 180) scale(1.0750000000000002)"/><use href="#palm" fill="#365867" transform="translate(1055 180) scale(1.0750000000000002)"/><path fill="#acac78" d="M0 153L1200 180V201H0Z"/><path stroke="#e6cd8a" stroke-width="3" d="M0 161L1200 194M1200 161L0 196M0 184H1200"/><path stroke="#213943" stroke-width="4" d="M450 192V89M433 99H467M752 186V108M740 116H764"/><path stroke="#213943" fill="none" d="M0 67Q280 155 450 99Q608 155 752 116Q1080 168 1200 56"/><path fill="#293943" d="M0 194H1200V223H0Z"/><path stroke="#efd9ad" stroke-width="2" stroke-dasharray="34 19" d="M0 215H1200"/><g class="truck"><use href="#van" transform="translate(522 127)"/></g></svg><div class="wrap"><h3>凌晨配送</h3><p>屠宰後於凌晨出發配送，配合餐廳與攤商一早備料的節奏。</p></div></div>
+<div class="stage" style="--start:#324e57;--sky:#ffcf82;--end:#f5dfb7"><svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle class="daybreak" cx="496" cy="98" r="60" fill="#ff862e"/><path stroke="#fff2cd" stroke-width="3" opacity=".65" d="M32 78H273M308 70H460M404 85H548M678 56H835M794 67H1175M879 75H1010"/><use href="#ridge" fill="#955836"/><path fill="#f5dfb7" d="M0 181L1200 146V240H0Z"/><use href="#palm" fill="#955836" transform="translate(95 180) scale(0.99)"/><use href="#palm" fill="#955836" transform="translate(129 180) scale(0.905)"/><use href="#palm" fill="#955836" transform="translate(381 180) scale(0.905)"/><use href="#palm" fill="#955836" transform="translate(413 180) scale(0.65)"/><use href="#palm" fill="#955836" transform="translate(785 180) scale(0.735)"/><use href="#palm" fill="#955836" transform="translate(810 180) scale(1.0750000000000002)"/><use href="#palm" fill="#955836" transform="translate(1055 180) scale(1.0750000000000002)"/><g transform="translate(643 106)">
+<path fill="#603e2c" d="M-112 -54H112V89H-112Z"/>
+<path fill="url(#windows)" d="M-103 -44H103V-10H-103ZM-101 31H101V81H-101Z"/>
+<path fill="#42291d" d="M-121 -60H121V-52H-121ZM-68 20H68V89H-68Z"/>
+<path fill="#99442c" d="M-113 -7H113L133 23H-133Z"/>
+<path fill="url(#tiles)" d="M-113 -7H113L133 23H-133Z"/>
+<path fill="#9d321c" d="M-82 7H82V37H-82Z"/>
+<path fill="#e97436" d="M-107 26q-19 18 0 36q19 -18 0 -36M107 26q-19 18 0 36q19 -18 0 -36"/><text text-anchor="middle" font-size="22" font-weight="bold" fill="#fff6d7" y="30">燒 臘</text><path fill="#a23622" d="M-65 37H65V65H-65Z"/><path stroke="#f9dc94" d="M-32 37V65M0 37V65M32 37V65"/><path fill="#3b3028" d="M-154 61H-88V89H-154ZM-145 43H-98V60H-145Z"/><path stroke="#fff8dc" stroke-width="3" fill="none" d="M-132 41q-14 -14 0 -28t0 -29M-115 41q-12 -10 0 -21"/></g><path fill="#293943" d="M0 194H1200V223H0Z"/><path stroke="#efd9ad" stroke-width="2" stroke-dasharray="34 19" d="M0 215H1200"/></svg><div class="wrap"><h3>晨曦直送到店</h3><p>生鮮當夜現宰、凌晨直送；高雄、鄰近縣市及各地區皆可洽詢配送。</p></div></div>
 </section>
-
-<!-- ===== Why ===== -->
-<section id="why" aria-labelledby="why-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-kicker">WHY US</span>
-      <h2 id="why-title">為什麼選通勤生鮮鴨肉</h2>
-      <p>做生意講究的是新鮮、準時、穩定。我們把這三件事做好。</p>
-    </div>
-    <div class="cards why-grid">
-      <article class="card">
-        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#58280F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div>
-        <h3>當夜現宰</h3>
-        <p>土番鴨於當夜屠宰，不放隔夜，保留生鮮鴨肉的鮮度與口感。</p>
-      </article>
-      <article class="card">
-        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#58280F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h11V7H3zM14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></div>
-        <h3>晨曦直送</h3>
-        <p>屠宰後於凌晨配送到店，配合餐廳與攤商一早備料的節奏。</p>
-      </article>
-      <article class="card">
-        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#58280F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></div>
-        <h3>批發市場第一線</h3>
-        <p>位於高雄梓官家禽批發市場第十線，身處南部大型家禽批發市場與屠宰場。</p>
-      </article>
-      <article class="card">
-        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#58280F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg></div>
-        <h3>老店家長期合作</h3>
-        <p>在地批發市場長期供應，深耕老店家信賴。</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Products ===== -->
-<section id="products" aria-labelledby="products-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-kicker">PRODUCTS</span>
-      <h2 id="products-title">鴨肉品項</h2>
-      <p>生鮮與冷凍兩大主力，全鴨與各類鴨部位皆可配合。</p>
-    </div>
-    <div class="cards prod-grid">
-      <article class="card prod pillar">
-        <span class="tag">主力</span>
-        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#58280F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div>
-        <h3>生鮮土番鴨</h3>
-        <p>全鴨與各類鴨部位皆可配合。當夜現宰、凌晨直送，專供燒臘店、餐廳與夜市攤商。</p>
-        <ul class="pillar-list">
-          <li>只要是鴨部位皆可洽詢</li>
-          <li>當夜現宰，不放隔夜</li>
-          <li>高雄、鄰近縣市及各地區皆可洽詢配送</li>
-        </ul>
-      </article>
-      <article class="card prod pillar">
-        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#58280F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/><path d="M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5"/></svg></div>
-        <h3>冷凍鴨商品</h3>
-        <p>全鴨、各類鴨部位及各式冷凍品項皆有。全台各縣市皆可配送，適合需要冷凍備貨或各地合作店家。</p>
-        <ul class="pillar-list">
-          <li>只要是鴨部位皆可洽詢</li>
-          <li>方便冷凍備貨</li>
-          <li>全台各縣市皆可配送</li>
-        </ul>
-      </article>
-    </div>
-
-    <!-- Interactive duck selector -->
-    <div class="picker rv" id="duck-picker">
-      <div class="picker-head">
-        <h3>鴨部位 × 店型 快選</h3>
-        <p>點選鴨子身上的圓點，或下方的選項，看看適合您的供應方式。</p>
-      </div>
-      <div class="picker-grid">
-        <div class="duck-stage">
-          <svg class="duck-svg" data-part="whole" viewBox="0 0 640 440" role="group" aria-label="鴨部位示意圖，可點選部位">
-            <defs><clipPath id="duckBodyClip"><path d="M196 214 C186 170 232 140 286 146 C318 150 336 168 356 176 C392 160 420 128 436 104 C444 128 436 168 414 196 C438 206 446 236 430 262 C406 300 340 330 276 328 C214 326 176 292 176 252 C176 236 184 222 196 214Z"/></clipPath></defs>
-            <g stroke="#58280F" stroke-width="4" stroke-linecap="round" fill="none" aria-hidden="true">
-              <path d="M262 326 v34 M318 330 v30"/>
-              <g stroke="#F39B21" stroke-width="5" stroke-linejoin="round"><path d="M262 360 l-22 12 M262 360 l4 14 M262 360 l22 8"/><path d="M318 360 l-20 12 M318 360 l6 14 M318 360 l22 8"/></g>
-            </g>
-            <path d="M200 226 C196 192 186 160 182 132 C176 100 190 70 220 64 C250 58 272 78 270 104 C268 124 256 136 246 146 C238 168 236 200 238 230Z" fill="#FFF9EE" stroke="#58280F" stroke-width="4" stroke-linejoin="round"/>
-            <path class="whole-ring" d="M196 214 C186 170 232 140 286 146 C318 150 336 168 356 176 C392 160 420 128 436 104 C444 128 436 168 414 196 C438 206 446 236 430 262 C406 300 340 330 276 328 C214 326 176 292 176 252 C176 236 184 222 196 214Z" fill="none" stroke="#F39B21" stroke-width="12" stroke-opacity=".35" stroke-linejoin="round" transform="translate(0 0)"/>
-            <path d="M196 214 C186 170 232 140 286 146 C318 150 336 168 356 176 C392 160 420 128 436 104 C444 128 436 168 414 196 C438 206 446 236 430 262 C406 300 340 330 276 328 C214 326 176 292 176 252 C176 236 184 222 196 214Z" fill="#FFF9EE" stroke="#58280F" stroke-width="4" stroke-linejoin="round"/>
-            <g clip-path="url(#duckBodyClip)" aria-hidden="true">
-              <path class="region" data-region="breast" d="M168 238 C200 228 226 250 228 282 C230 306 216 324 196 332 L160 334 L160 240Z" fill="#F39B21" opacity=".55"/>
-              <ellipse class="region" data-region="leg" cx="292" cy="302" rx="44" ry="28" fill="#EBC570"/>
-              <path class="region" data-region="wing" d="M236 214 C262 196 312 196 344 214 C366 226 366 258 340 272 C306 290 256 284 234 262 C220 248 220 226 236 214Z" fill="#F39B21" opacity=".5"/>
-              <path class="region" data-region="frame" d="M356 176 C392 160 420 128 436 104 C444 128 436 168 414 196 C440 214 444 250 420 276 C404 250 380 236 352 230 C366 214 364 192 356 176Z" fill="#EBC570" opacity=".9"/>
-            </g>
-            <g stroke="#58280F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
-              <path d="M236 214 C262 196 312 196 344 214 C366 226 366 258 340 272 C306 290 256 284 234 262 C220 248 220 226 236 214Z"/>
-              <path d="M262 232 C286 226 316 228 336 240" stroke-width="2.5"/>
-              <path d="M256 252 C282 250 312 252 330 260" stroke-width="2.5"/>
-              <path d="M404 150 C414 140 424 126 430 114 M412 176 C424 164 432 150 436 134" stroke-width="2.5"/>
-              <path fill="#F39B21" d="M186 92 C160 90 132 96 122 104 C134 116 160 118 184 114 Z"/>
-              <path d="M128 104 C146 106 164 106 182 104" stroke-width="2.5"/>
-              <path d="M236 66 C240 54 250 50 256 52 M248 64 C256 56 264 56 268 60" stroke-width="3"/>
-            </g>
-            <circle cx="226" cy="92" r="6" fill="#58280F" aria-hidden="true"/>
-            <circle cx="228" cy="90" r="2" fill="#fff" aria-hidden="true"/>
-            <ellipse cx="214" cy="112" rx="12" ry="7" fill="#F6C27A" opacity=".55" aria-hidden="true"/>
-            <!-- feathers: 副產物與羽毛 -->
-            <g class="feather-hi" aria-hidden="true"><circle cx="506" cy="262" r="62" fill="#F39B21" opacity=".18"/></g>
-            <g fill="#EBC570" stroke="#58280F" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
-              <path d="M470 250 C486 226 512 214 532 214 C528 236 510 258 486 266 C478 268 470 260 470 250Z"/>
-              <path d="M476 256 C494 244 510 232 526 220" fill="none" stroke-width="2"/>
-              <path d="M486 300 C506 286 530 284 546 292 C534 308 512 316 494 312 C486 310 482 304 486 300Z" fill="#FBEBCB"/>
-            </g>
-            <path d="M150 382 C240 374 360 374 470 382" stroke="#EBC570" stroke-width="5" fill="none" stroke-linecap="round" aria-hidden="true"/>
-            <!-- hotspots -->
-            <g class="hotspot" data-part="whole" role="button" tabindex="0" aria-label="全鴨" aria-pressed="true">
-              <circle class="ring" cx="262" cy="160" r="13"/><circle class="dot" cx="262" cy="160" r="11"/>
-            </g>
-            <g class="hotspot" data-part="breast" role="button" tabindex="0" aria-label="鴨胸" aria-pressed="false">
-              <circle class="ring" cx="200" cy="286" r="13"/><circle class="dot" cx="200" cy="286" r="11"/>
-            </g>
-            <g class="hotspot" data-part="leg" role="button" tabindex="0" aria-label="鴨腿" aria-pressed="false">
-              <circle class="ring" cx="292" cy="302" r="13"/><circle class="dot" cx="292" cy="302" r="11"/>
-            </g>
-            <g class="hotspot" data-part="wing" role="button" tabindex="0" aria-label="鴨翅／鴨架" aria-pressed="false">
-              <circle class="ring" cx="292" cy="240" r="13"/><circle class="dot" cx="292" cy="240" r="11"/>
-            </g>
-            <g class="hotspot" data-part="offal" role="button" tabindex="0" aria-label="內臟／副產物與羽毛" aria-pressed="false">
-              <circle class="ring" cx="506" cy="262" r="13"/><circle class="dot" cx="506" cy="262" r="11"/>
-            </g>
-          </svg>
-        </div>
-        <div class="picker-controls">
-          <div class="pick-group">
-            <div class="pick-label" id="pick-part-label">選部位</div>
-            <div class="pills" role="group" aria-labelledby="pick-part-label">
-              <button type="button" class="pill" data-part="whole" aria-pressed="true">全鴨</button>
-              <button type="button" class="pill" data-part="breast" aria-pressed="false">鴨胸</button>
-              <button type="button" class="pill" data-part="leg" aria-pressed="false">鴨腿</button>
-              <button type="button" class="pill" data-part="wing" aria-pressed="false">鴨翅／鴨架</button>
-              <button type="button" class="pill" data-part="offal" aria-pressed="false">內臟／副產物與羽毛</button>
-            </div>
-          </div>
-          <div class="pick-group">
-            <div class="pick-label" id="pick-shop-label">選店型</div>
-            <div class="pills" role="group" aria-labelledby="pick-shop-label">
-              <button type="button" class="pill" data-shop="roast" aria-pressed="false">燒臘／烤鴨店</button>
-              <button type="button" class="pill" data-shop="pot" aria-pressed="false">薑母鴨／火鍋</button>
-              <button type="button" class="pill" data-shop="stall" aria-pressed="false">滷味／夜市攤商</button>
-              <button type="button" class="pill" data-shop="factory" aria-pressed="false">食品加工／飼料廠</button>
-            </div>
-          </div>
-          <div class="rec" id="rec" aria-live="polite">
-            <div class="rec-chips" id="rec-chips"><span class="rec-chip">全鴨</span></div>
-            <h4 id="rec-title">全鴨</h4>
-            <p id="rec-text">生鮮土番鴨全鴨與各類鴨部位皆可配合，當夜現宰、凌晨直送；冷凍全鴨及各類鴨部位全台各縣市皆可配送。實際規格、起訂量與批發價格依當日行情與需求報價。</p>
-            <a class="call-btn" href="tel:+886936841497" aria-label="撥打訂貨專線 0936-841-497 洽陳先生">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
-              打電話洽陳先生 0936-841-497
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <p class="sub-note">除主力生鮮與冷凍鴨肉外，亦可視產能配合鴨內臟、副產物與羽毛等相關批發洽詢；實際規格、起訂量與批發價格依當日行情與需求報價，歡迎來電或加 LINE 洽陳先生。</p>
-  </div>
-</section>
-
-<!-- ===== Who we serve ===== -->
-<section id="serve" aria-labelledby="serve-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-kicker">WHO WE SERVE</span>
-      <h2 id="serve-title">服務對象</h2>
-    </div>
-    <div class="cards serve-grid">
-      <article class="card serve">
-        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#58280F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16l-1.5 10h-13z"/><path d="M8 10V6M12 10V4M16 10V6"/></svg></div>
-        <h3>燒臘店、餐廳與餐飲業者</h3>
-        <p>燒臘店、烤鴨店、薑母鴨、滷味、中央廚房等各式餐飲，穩定供應生鮮與冷凍全鴨及各類鴨部位。</p>
-      </article>
-      <article class="card serve">
-        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#58280F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg></div>
-        <h3>夜市與市場攤商</h3>
-        <p>適合需要穩定批發進貨、彈性配貨的夜市攤商與傳統市場攤位。</p>
-      </article>
-      <article class="card serve">
-        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#58280F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l5 3V10l5 3V6l3-3h2v18z"/><path d="M7 17h2M12 17h2"/></svg></div>
-        <h3>食品加工、飼料與相關產業</h3>
-        <p>除主力鴨肉外，亦可配合食品加工廠、飼料／寵物食品與相關原料業者，洽詢鴨內臟、副產物或羽毛等批發需求。</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Delivery & hours ===== -->
-<section id="area" aria-labelledby="area-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-kicker">DELIVERY</span>
-      <h2 id="area-title">配送區域與時間</h2>
-      <p>生鮮當夜現宰、凌晨直送；冷凍鴨商品全台各縣市皆可配送。</p>
-    </div>
-    <table class="info-table">
-      <tbody>
-        <tr><th scope="row">生鮮配送</th><td>高雄、鄰近縣市及各地區皆可洽詢配送（當夜現宰、凌晨直送，實際配送方式與時段來電或加 LINE 洽陳先生）。</td></tr>
-        <tr><th scope="row">冷凍配送</th><td>全台各縣市皆可配送（詳細配送方式與運費請來電或加 LINE 洽陳先生）。</td></tr>
-        <tr><th scope="row">屠宰時間</th><td>生鮮土番鴨當夜現宰</td></tr>
-        <tr><th scope="row">接單與合作</th><td>接單時間、公休日、自取、最低訂購量等，依批發市場作業時間與實際需求安排，首次合作或少量試訂歡迎直接來電或加 LINE 洽詢。</td></tr>
-        <tr><th scope="row">聯絡人</th><td>陳先生｜電話・LINE：<a href="tel:+886936841497" style="color:var(--gold)">0936-841-497</a></td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- ===== How to order ===== -->
-<section id="order" aria-labelledby="order-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-kicker">HOW TO ORDER</span>
-      <h2 id="order-title">訂貨方式</h2>
-      <p>來電或加 LINE 洽陳先生，簡單直接。</p>
-    </div>
-    <ol class="steps">
-      <li>
-        <h3>來電或加 LINE</h3>
-        <p>撥打 <a href="tel:+886936841497"><strong>0936-841-497</strong></a>，或以電話搜尋同一號碼加 LINE，洽陳先生告訴我們您的需求。</p>
-      </li>
-      <li>
-        <h3>確認品項與配送</h3>
-        <p>確認品項、數量、送達地址與送貨日期。首次合作或少量試訂，歡迎直接洽詢。</p>
-      </li>
-      <li>
-        <h3>配送到店</h3>
-        <p>生鮮當夜現宰後，於凌晨配送到店；冷凍鴨商品依約定方式配送。</p>
-      </li>
-    </ol>
-    <div class="order-cta">
-      <a class="call-btn" href="tel:+886936841497">第一次合作？歡迎來電 0936-841-497 洽陳先生</a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== FAQ ===== -->
-<section id="faq" aria-labelledby="faq-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-kicker">FAQ</span>
-      <h2 id="faq-title">常見問題</h2>
-    </div>
-    <div class="faq-list">
+<section class="wrap block two" id="about"><h2><small>參</small>關於通勤生鮮鴨肉</h2><div><h3>岡山鴨肉批發，從第十線出發</h3>
+<p>我們在高雄梓官家禽批發市場第十線，長期與老店家合作。從燒臘店鴨肉供應到餐廳備料，也為夜市與市場攤商供應全鴨及各類部位。</p>
+<p>食品加工、飼料與相關產業所需的內臟、副產物與羽毛，可視產能配合洽詢。</p></div></section>
+<section id="faq" class="block"><div class="wrap"><h2><small>肆</small>常見問題</h2>
       <details open>
         <summary>通勤生鮮鴨肉在哪裡？</summary>
         <p>通勤生鮮鴨肉位於高雄梓官家禽批發市場第十線，地址是高雄市岡山區嘉新東路1巷12號。</p>
@@ -882,198 +869,92 @@ details[open]{border-color:var(--gold);box-shadow:0 6px 18px rgba(88,40,15,.07)}
         <summary>批發價格怎麼算？</summary>
         <p>實際規格、最低訂購量與批發價格，依當日行情與店家需求報價，請來電或加 LINE <a href="tel:+886936841497">0936-841-497</a> 洽陳先生詢價。</p>
       </details>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Contact ===== -->
-<section id="contact" aria-labelledby="contact-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-kicker">CONTACT</span>
-      <h2 id="contact-title">聯絡我們</h2>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-card">
-        <dl>
-          <dt>訂貨電話</dt>
-          <dd><a class="big-tel" href="tel:+886936841497">0936-841-497</a></dd>
-          <dt>地址</dt>
-          <dd>高雄市岡山區嘉新東路1巷12號<br>高雄梓官家禽批發市場 第十線</dd>
-          <dt>聯絡人</dt>
-          <dd>陳先生</dd>
-          <dt>Facebook</dt>
-          <dd><a href="https://www.facebook.com/duckflewaway" rel="noopener">facebook.com/duckflewaway</a></dd>
-          <dt>LINE</dt>
-          <dd>電話搜尋 0936-841-497 加 LINE 洽陳先生</dd>
-        </dl>
-        <div class="contact-actions">
-          <a class="call-btn" href="tel:+886936841497">撥打電話 0936-841-497</a>
-        </div>
-      </div>
-      <div class="map">
-        <iframe title="通勤生鮮鴨肉位置地圖：高雄市岡山區嘉新東路1巷12號" src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1z6auY6ZuE5biC5bKh5bGx5Y2A5ZiJ5paw5p2x6LevMeW3tzEy6Jmf!6i16" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-      </div>
-    </div>
+</div></section>
+<section id="contact" class="wrap block two"><div><h2><small>伍</small>聯絡我們</h2>
+<h3>通勤生鮮鴨肉</h3>
+<strong>高雄鴨肉批發洽詢</strong>
+<p>高雄市岡山區嘉新東路1巷12號<br>（高雄梓官家禽批發市場 第十線）</p>
+<p>來電或加 LINE <a href="tel:+886936841497">0936-841-497</a> 洽陳先生<br>請在 LINE 以電話號碼搜尋加好友。</p>
+<button class="line">複製 LINE 聯絡電話</button><br>
+<a href="https://www.facebook.com/duckflewaway">通勤生鮮鴨肉臉書專頁 ↗</a></div><div>
+        <iframe loading="lazy" width="560" height="310" title="通勤生鮮鴨肉位置地圖：高雄市岡山區嘉新東路1巷12號" src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1z6auY6ZuE5biC5bKh5bGx5Y2A5ZiJ5paw5p2x6LevMeW3tzEy6Jmf!6i16" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     <p class="map-link"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AB%98%E9%9B%84%E5%B8%82%E5%B2%A1%E5%B1%B1%E5%8D%80%E5%98%89%E6%96%B0%E6%9D%B1%E8%B7%AF1%E5%B7%B712%E8%99%9F" rel="noopener">在 Google 地圖開啟導航 →</a></p>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="f-brand">
-      <img src="assets/logo-mark-transparent.png" alt="" width="408" height="385">
-      <span class="f-name">通勤生鮮鴨肉</span>
-    </div>
-    <p>當夜現宰，晨曦直送。</p>
-    <p>高雄市岡山區嘉新東路1巷12號（高雄梓官家禽批發市場 第十線）</p>
-    <p>訂貨專線：<a href="tel:+886936841497">0936-841-497</a>｜LINE：0936-841-497</p>
-    <p>聯絡人：陳先生</p>
-    <p><span class="preview-note">預覽版網站，尚未上線。</span></p>
-  </div>
-</footer>
-
-<div class="sticky-call" role="region" aria-label="快速撥號">
-  <a href="tel:+886936841497" aria-label="撥打訂貨專線 0936-841-497">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
-    <span>電話訂貨</span><span class="num">0936-841-497</span>
-  </a>
-</div>
+</div></section></main>
+<footer>通勤生鮮鴨肉　｜　預覽版網站，尚未上線。</footer>
+<div role="status" aria-live="polite" id="notice"></div>
 <script>
-(function(){
-  var root=document.documentElement;
-  root.classList.add('js');
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hasIO='IntersectionObserver' in window;
-
-  /* Hero parallax */
-  var hero=document.querySelector('.hero');
-  if(hero&&!reduce){
-    var ticking=false;
-    var upd=function(){ticking=false;var y=window.scrollY||window.pageYOffset;if(y<hero.offsetHeight+200){hero.style.setProperty('--sy',Math.round(y)+'px');}};
-    window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});
+const menu=document.querySelector('#menu'), nav=document.querySelector('#nav');
+function toggle(open){
+  nav.classList.toggle('open',open);
+  menu.setAttribute('aria-expanded',open);
+}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));
+nav.onclick=()=>toggle(false);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && nav.classList.contains('open')){toggle(false);menu.focus()}
+});
+let timer;
+const notice=document.querySelector('#notice');
+document.querySelectorAll('.line').forEach(button=>button.onclick=async()=>{
+  const number='0936-841-497';
+  let copied=false;
+  if(window.isSecureContext && navigator.clipboard?.writeText){
+    try{await navigator.clipboard.writeText(number);copied=true}catch{}
   }
-
-  /* Seal / logo spring bounce on tap */
-  document.querySelectorAll('.brand, .hero-logo').forEach(function(el){
-    el.addEventListener('pointerdown',function(){
-      var targets=el.classList.contains('brand')?[el.querySelector('img'),el.querySelector('.seal')]:[el];
-      targets.forEach(function(t){if(!t)return;t.classList.remove('bounce');void t.getBoundingClientRect();t.classList.add('bounce');});
-    });
-    el.addEventListener('animationend',function(e){e.target.classList.remove('bounce');});
-  });
-
-  /* Night-to-dawn timeline */
-  var flow=document.querySelector('.dawn-flow');
-  if(flow){
-    var light=function(){flow.classList.add('lit');flow.style.setProperty('--p','1');};
-    if(hasIO&&!reduce){
-      var fo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){light();fo.disconnect();}});},{threshold:.3});
-      fo.observe(flow);
-    }else light();
+  if(!copied){
+    const input=document.createElement('textarea');
+    input.value=number;
+    input.style='position:fixed;top:0;opacity:0';
+    document.body.append(input);
+    input.readOnly=true;
+    input.focus({preventScroll:true});
+    input.select();
+    input.setSelectionRange(0,number.length);
+    try{copied=document.execCommand('copy')}catch{}
+    input.remove();
+    button.focus({preventScroll:true});
   }
-
-  /* Staggered scroll reveals */
-  var groups=document.querySelectorAll('.sec-head, .cards, .steps, .info-table, .faq-list, .contact-grid, .order-cta, .picker, .sub-note');
-  var items=[];
-  groups.forEach(function(g){
-    if(g.matches('.cards, .steps, .faq-list')){
-      Array.prototype.forEach.call(g.children,function(c,i){c.classList.add('rv');c.style.setProperty('--d',(Math.min(i,5)*0.09)+'s');items.push(c);});
-    }else{g.classList.add('rv');items.push(g);}
-  });
-  if(hasIO&&!reduce){
-    var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-    items.forEach(function(i){ro.observe(i);});
-    /* safety: reveal anything already scrolled past */
-    window.addEventListener('scroll',function(){items.forEach(function(i){if(!i.classList.contains('in')&&i.getBoundingClientRect().bottom<0)i.classList.add('in');});},{passive:true});
-  }else items.forEach(function(i){i.classList.add('in');});
-
-  /* FAQ smooth accordion */
-  document.querySelectorAll('.faq-list details').forEach(function(d){
-    var sum=d.querySelector('summary');
-    var panel=document.createElement('div');panel.className='faq-panel';
-    while(sum.nextSibling)panel.appendChild(sum.nextSibling);
-    d.appendChild(panel);
-    var busy=false;
-    sum.addEventListener('click',function(ev){
-      if(reduce||!panel.animate&&false){return;}
-      ev.preventDefault();
-      if(busy)return;
-      busy=true;
-      var open=d.open;
-      panel.classList.add('anim');
-      if(open){
-        panel.style.height=panel.scrollHeight+'px';
-        requestAnimationFrame(function(){panel.style.height='0px';});
-        var end=function(){d.open=false;panel.style.height='';panel.classList.remove('anim');busy=false;panel.removeEventListener('transitionend',end);};
-        panel.addEventListener('transitionend',end);
-        setTimeout(function(){if(busy)end();},500);
-      }else{
-        d.open=true;
-        panel.style.height='0px';
-        var h=panel.scrollHeight;
-        requestAnimationFrame(function(){panel.style.height=h+'px';});
-        var end2=function(){panel.style.height='';panel.classList.remove('anim');busy=false;panel.removeEventListener('transitionend',end2);};
-        panel.addEventListener('transitionend',end2);
-        setTimeout(function(){if(busy)end2();},500);
-      }
-    });
-  });
-
-  /* Duck selector */
-  var svg=document.querySelector('.duck-svg');
-  if(svg){
-    var parts={
-      whole:{label:'全鴨',text:'生鮮土番鴨全鴨與各類鴨部位皆可配合，當夜現宰、凌晨直送；冷凍全鴨及各類鴨部位全台各縣市皆可配送。'},
-      breast:{label:'鴨胸',text:'鴨胸等各類鴨部位皆可洽詢。生鮮土番鴨當夜現宰、凌晨直送；冷凍各類鴨部位全台各縣市皆可配送。'},
-      leg:{label:'鴨腿',text:'鴨腿等各類鴨部位皆可洽詢。生鮮土番鴨當夜現宰、凌晨直送；冷凍各類鴨部位全台各縣市皆可配送。'},
-      wing:{label:'鴨翅／鴨架',text:'鴨翅、鴨架等各類鴨部位皆可洽詢。生鮮土番鴨當夜現宰、凌晨直送；冷凍各類鴨部位全台各縣市皆可配送。'},
-      offal:{label:'內臟／副產物與羽毛',text:'鴨內臟、副產物與羽毛非主力品項，除主力生鮮與冷凍鴨肉外，可視產能配合相關批發洽詢。'}
-    };
-    var shops={
-      roast:{label:'燒臘／烤鴨店',text:'燒臘店、烤鴨店等餐飲業者，可洽詢生鮮與冷凍全鴨及各類鴨部位。'},
-      pot:{label:'薑母鴨／火鍋',text:'薑母鴨、火鍋等餐飲業者，可洽詢生鮮與冷凍全鴨及各類鴨部位。'},
-      stall:{label:'滷味／夜市攤商',text:'滷味店與夜市攤商，適合需要穩定批發進貨、彈性配貨的生鮮與冷凍鴨肉。'},
-      factory:{label:'食品加工／飼料廠',text:'食品加工廠、飼料／寵物食品與相關原料業者，可洽詢鴨內臟、副產物或羽毛等批發需求。'}
-    };
-    var shopRegion={roast:'whole',pot:'whole',stall:'leg',factory:'offal'};
-    var state={part:'whole',shop:null};
-    var rec=document.getElementById('rec'),chips=document.getElementById('rec-chips'),title=document.getElementById('rec-title'),text=document.getElementById('rec-text');
-    function render(animate){
-      var p=state.part, s=state.shop;
-      svg.setAttribute('data-part',p);
-      if(s)svg.setAttribute('data-shop',s);else svg.removeAttribute('data-shop');
-      var hi=p;
-      svg.querySelectorAll('.region').forEach(function(r){
-        var k=r.getAttribute('data-region');
-        var on=(hi==='wing')?(k==='wing'||k==='frame'):(k===hi);
-        if(hi==='whole'||hi==='offal')on=false;
-        r.classList.remove('on');
-        if(on){void r.getBoundingClientRect();r.classList.add('on');}
-      });
-      document.querySelectorAll('.hotspot').forEach(function(h){var on=h.getAttribute('data-part')===p;h.classList.toggle('on',on);h.setAttribute('aria-pressed',on?'true':'false');});
-      document.querySelectorAll('.pill[data-part]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-part')===p?'true':'false');});
-      document.querySelectorAll('.pill[data-shop]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-shop')===s?'true':'false');});
-      var c='<span class="rec-chip">'+parts[p].label+'</span>'+(s?'<span class="rec-chip">'+shops[s].label+'</span>':'');
-      chips.innerHTML=c;
-      title.textContent=s?parts[p].label+' × '+shops[s].label:parts[p].label;
-      var t=parts[p].text+(s?shops[s].text:'');
-      t+='實際規格、起訂量與批發價格依當日行情與需求報價。';
-      text.textContent=t;
-      if(animate&&!reduce){rec.classList.remove('swap');void rec.offsetWidth;rec.classList.add('swap');}
-    }
-    function choosePart(p){if(!parts[p])return;state.part=p;render(true);}
-    function chooseShop(s){if(!shops[s])return;state.shop=(state.shop===s)?null:s; if(state.shop&&state.part==='whole'&&s==='factory'){} render(true);}
-    document.querySelectorAll('.pill[data-part]').forEach(function(b){b.addEventListener('click',function(){choosePart(b.getAttribute('data-part'));});});
-    document.querySelectorAll('.pill[data-shop]').forEach(function(b){b.addEventListener('click',function(){chooseShop(b.getAttribute('data-shop'));});});
-    svg.querySelectorAll('.hotspot').forEach(function(h){
-      h.addEventListener('click',function(){choosePart(h.getAttribute('data-part'));});
-      h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();choosePart(h.getAttribute('data-part'));}});
-    });
-    render(false);
-  }
-})();
+  notice.textContent=(copied?'已複製 ':'請手動複製 ')+number+'，請在 LINE 以電話號碼搜尋加好友，洽陳先生';
+  clearTimeout(timer);
+  timer=setTimeout(()=>notice.textContent='',6500);
+});
+const parts=[...document.querySelectorAll('.choices button')];
+const stores=[...document.querySelectorAll('.filters button')];
+const info=document.querySelector('#info'), suggestion=document.querySelector('#suggest');
+const initial=suggestion.textContent;
+const uses=['燒鴨、烤鴨或整鴨燉湯','香煎、煙燻或切片快炒','燉煮、油封或製作鴨腿飯','滷味、燒烤或煙燻','熬製高湯或火鍋湯底','滷鴨胗、炒鴨肝等內臟料理'];
+const tips=[
+  [[0],'全鴨適合整隻烤製，再依出餐需求切盤。'],
+  [[2,4],'鴨架可熬湯底，鴨腿可切塊燉煮。'],
+  [[3,5],'鴨翅、鴨胗等部位適合分批滷製。'],
+  [[5],'內臟、副產物與羽毛可依加工用途及產能洽詢。']
+];
+function select(ids,store=-1){
+  const all=ids.includes(0);
+  document.querySelector('.diagram').classList.toggle('whole',all);
+  labels.forEach(label=>label.setAttribute('aria-pressed',ids.includes(+label.dataset.label)));
+  parts.forEach((b,i)=>b.setAttribute('aria-pressed',ids.includes(i)));
+  stores.forEach((b,i)=>b.setAttribute('aria-pressed',i===store));
+  document.querySelectorAll('[data-part]').forEach(path=>path.classList.toggle('selected',!all&&ids.includes(+path.dataset.part)));
+  info.children[0].textContent=ids.map(i=>parts[i].textContent).join('、');
+  info.children[1].textContent=store<0?'常用於'+uses[ids[0]]+'。':tips[store][1];
+  info.children[2].textContent=(ids.some(i=>i!==5)?'生鮮土番鴨當夜現宰、凌晨直送。冷凍'+(all?'全鴨':'鴨部位')+'全台各縣市皆可配送。':'')+(ids.includes(5)?'內臟、副產物與羽毛可視產能配合洽詢。':'');
+  suggestion.textContent=store<0?initial:'選料建議｜'+tips[store][1];
+}
+parts.forEach((b,i)=>b.onclick=()=>select([i]));
+stores.forEach((b,i)=>b.onclick=()=>select(tips[i][0],i));
+const labels=document.querySelectorAll('[data-label]');
+labels.forEach(label=>{
+  label.setAttribute('role','button');
+  label.setAttribute('tabindex','0');
+  label.onkeydown=e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();select([+label.dataset.label])}
+  };
+});
+document.querySelector('.diagram').onclick=e=>{
+  const target=e.target.closest('[data-part],[data-label]');
+  if(target)select([+(target.dataset.part||target.dataset.label)]);
+};
+select([0]);
 </script>
-</body>
-</html>
+</body></html>
